@@ -213,6 +213,8 @@ Importören sparar därför även CPU-transformer på noden; runtime återställ
 aktuella importskriptet. `verify_trees.gd` kontrollerar de sparade placeringarna, och nativebilden
 måste också visa grönskan. Tidiga FPS-mätningar utan synliga träd ersattes med ett nytt prov.
 
+Miljöljuden i Godot använder två fältinspelningar som loopar. site.py exporterar vattnets höjdprofiler och trädpositioner till nature_audio.json. Forsbruset följer avstånd och lokalt fall, lövsuset avståndet till närmaste trädkrona.
+
 Alla agentkörda Godot-prov ska vara ljudlösa (`--audio-driver Dummy` och mutad masterbuss).
 Vanlig manuell spelstart har ljud. Provflaggorna capture/bot/probe/walktest mutar automatiskt.
 

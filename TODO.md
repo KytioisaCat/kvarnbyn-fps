@@ -121,7 +121,7 @@ Prioriteringsförslag efter Joels fråga om återstående plan. Fas A/B och kvä
   med gränslinje + anfallspilar från de tre infallsvägarna (förslag 2 från frontlinje-rundan)
 
 - [ ] **Ljudlandskap** — avlägset
-  stridsmuller när AI strider utom synhåll, vind i träden
+  stridsmuller när AI strider utom synhåll
 - [ ] **Vapenpaket** — ADS på högerklick (zoom + lägre spridning), prickskyttegevär,
   hagelgevär, vapenväxling 1/2/3
 - [ ] **Granater** — kast med G, kastbåge, explosion med splash-skada
@@ -144,6 +144,8 @@ Prioriteringsförslag efter Joels fråga om återstående plan. Fas A/B och kvä
 - [ ] Motorbyte UE5 + Cesium om projektet växer (datapipelinen återanvänds)
 
 ## Klart
+
+- [x] 2026-11-30 — Inspelat forsbrus längs ån och vind i trädkronorna.
 
 - [x] 2026-11-30 — Ommix med inspelade skott, kedja och mekanik samt överlappande skottklang.
 

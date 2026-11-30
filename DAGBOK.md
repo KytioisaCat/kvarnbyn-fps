@@ -33,6 +33,12 @@ tills tokens tar slut mitt i ett pass. Den här filen är hur ni lämnar över t
 
 ---
 
+## 2026-11-30 — Codex — fors och lövsus
+
+**Klart:** strömmande vatten av kurt och lövsus av teadrinker. Två korsfadade loopar får nivå efter lyssnarens avstånd till vattnets fallsträckor respektive trädkronorna. Ljudkrediter i spelet. Fyra platser provade i Mac-exporten. Vattnets nivåstyrning från Forsebron uppåt: −5, −20, −28 och −42 dB. Ljudprov i `evidence/ljud/fors-och-lov.wav`.
+
+---
+
 ## 2026-11-30 — Codex — inspelat ljudlandskap
 
 **Klart:** omladdning och gripklo bygger på mekanik- och kedjeljud, skotten på inspelningar av Vincent Sevedge. Överlappande utklingning för närskott. Inspelade metallager ersätter tonerna för områdesbyten och träffar. Källor och licenser i `godot/audio/CREDITS.txt`. Uppdaterat 17-sekunders ljudprov. Kontrollerat områdesbyten, ljudvarianter och gripklons loop i exporterad version. Alla 13 vapenprov godkända.

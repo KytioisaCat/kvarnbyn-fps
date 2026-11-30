@@ -766,5 +766,13 @@ site['river_flow_profiles'] = [dict(id='river-profile-'+str(i),
     points_xyz=[[round(float(x),4),round(float(y-Y_OFFSET),4),round(float(z),4)]
                 for (x,z),y in zip(shapely.get_coordinates(line),heights)])
     for i,(line,stations,heights) in enumerate(river_prof)]
+# Audio follows the same channel elevations and tree positions as the visible world.
+audio_reaches = []
+for profile in site['river_flow_profiles']:
+    points = profile['points_xyz']
+    if len(points) >= 2:
+        audio_reaches.append(points[:-1:3] + [points[-1]])
+audio_sites = dict(reaches=audio_reaches, trees=[t[:3] for t in trees + authored_trees])
+(GA / 'nature_audio.json').write_text(json.dumps(audio_sites, separators=(',', ':')))
 (OUTPUT / 'site.json').write_text(json.dumps(site, separators=(',', ':')))
 log(f'site.json {((OUTPUT / "site.json").stat().st_size / 1e6):.1f} MB → {OUTPUT}')

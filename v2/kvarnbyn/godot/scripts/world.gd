@@ -38,6 +38,7 @@ var lighting_mode := "day"
 var scene_environment: WorldEnvironment
 var scene_sun: DirectionalLight3D
 var street_lights: Node3D
+var nature_audio := preload("res://scripts/nature_audio.gd").new()
 var river_water: RefCounted
 var game: Node
 var hud: Control
@@ -136,6 +137,8 @@ func _ready() -> void:
 			environment.environment = updated_environment.environment
 			updated_environment.free()
 	used_baked_world = has_baked_lighting(world_instance)
+	nature_audio.name = "Naturljud"
+	add_child(nature_audio)
 	river_water = RiverWater.new()
 	river_water.load_field()
 	prepare_world()
@@ -458,6 +461,7 @@ func begin_walk() -> void:
 	if game != null and not game.started:
 		game.start()
 	started = true
+	nature_audio.start()
 	player.active = true
 	player.input_suspended = false
 	overlay.status_override = ""
