@@ -120,7 +120,7 @@ Prioriteringsförslag efter Joels fråga om återstående plan. Fas A/B och kvä
 - [ ] **Frontlinje på kartorna** — tona fiendekontrollerat område rött på minimap/M-kartan
   med gränslinje + anfallspilar från de tre infallsvägarna (förslag 2 från frontlinje-rundan)
 
-- [ ] **Ljudlandskap** — fotsteg (asfalt/gräs olika), vapenljudsvarianter, avlägset
+- [ ] **Ljudlandskap** — vapenljudsvarianter, avlägset
   stridsmuller när AI strider utom synhåll, vind i träden
 - [ ] **Vapenpaket** — ADS på högerklick (zoom + lägre spridning), prickskyttegevär,
   hagelgevär, vapenväxling 1/2/3
@@ -144,6 +144,8 @@ Prioriteringsförslag efter Joels fråga om återstående plan. Fas A/B och kvä
 - [ ] Motorbyte UE5 + Cesium om projektet växer (datapipelinen återanvänds)
 
 ## Klart
+
+- [x] 2026-11-30 — Underlagsberoende gång- och landningsljud, provade i spelvärlden vid fyra ytor.
 
 - 2026-11-30: Kvarnbyparken med Kajsa och Pax, grundplan och nivåskillnader, två utplanade parkeringar och bildgranskad gatsten. Levererad i Mac-appen.
 

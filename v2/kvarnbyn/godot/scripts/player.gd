@@ -178,11 +178,6 @@ func _process(delta: float) -> void:
 	land_dip = lerpf(land_dip, 0.0, minf(1.0, delta * 8.0))
 	if is_on_floor() and hspeed > 0.5 and alive:
 		bob_t += delta * hspeed * 1.7
-		step_t += delta * hspeed
-		if step_t > (2.6 if sprinting else 2.0):
-			step_t = 0.0
-			footstep.pitch_scale = randf_range(0.85, 1.1)
-			footstep.play()
 	var bob: float = sin(bob_t) * 0.035 * (1.0 - weapon.ads * 0.8) * clampf(hspeed / movement.get_value("walk_speed"), 0.0, 1.4)
 	camera.position.y = eye_height + bob - land_dip
 	camera.position.x = cos(bob_t * 0.5) * 0.018 * clampf(hspeed / movement.get_value("walk_speed"), 0.0, 1.4) * (1.0 - weapon.ads)
@@ -332,13 +327,43 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		if is_on_floor() and not was_on_floor and falling < -3.0:
 			land_dip = clampf(-falling * 0.018, 0.03, 0.14)
-			footstep.play()
+			play_ground_step(true)
+			step_t = 0.0
+		elif alive and is_on_floor():
+			var travel := get_position_delta()
+			step_t += Vector2(travel.x, travel.z).length()
+			var stride := 1.18 if sprinting else 0.81
+			if step_t >= stride:
+				step_t = fmod(step_t, stride)
+				play_ground_step(false)
+		else:
+			step_t = 0.0
 		was_on_floor = is_on_floor()
 		if was_on_floor:
 			rocket_used = false
 			rocket_fuel = 0.0
 	space_was_down = space_down
 	jump_requested = false
+
+func play_ground_step(landing: bool) -> void:
+	var floor_body: Node
+	for i in range(get_slide_collision_count()):
+		var hit := get_slide_collision(i)
+		if hit.get_normal().dot(Vector3.UP) >= cos(floor_max_angle):
+			floor_body = hit.get_collider() as Node
+			break
+	# Floor snapping on descending slopes can leave the slide list empty.
+	if floor_body == null:
+		var ray := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.12,
+			global_position + Vector3.DOWN * floor_snap_length, 1)
+		floor_body = get_world_3d().direct_space_state.intersect_ray(ray).get("collider")
+	var sound := "step"
+	if floor_body and floor_body.get_parent():
+		sound = SFX.step_for_surface(str(floor_body.get_parent().name))
+	footstep.stream = SFX.get_sound(sound)
+	footstep.volume_db = -10.0 if landing else (-19.0 if crouching else -14.0)
+	footstep.pitch_scale = randf_range(0.93, 1.07) * (0.88 if landing else 1.0)
+	footstep.play()
 
 func accelerate_momentum(direction: Vector3, target_speed: float, acceleration: float, delta: float) -> void:
 	# Styrning får fylla fart i en riktning men tar inte bort en befintlig slungning.
@@ -362,6 +387,7 @@ func place_at(position_value: Vector3, yaw: float, pitch: float, eye_position :=
 	rotation.y = yaw
 	camera.rotation.x = clampf(pitch, -1.37, 1.37)
 	velocity = Vector3.ZERO
+	step_t = 0.0
 	momentum_mode = false
 	rocket_used = false
 	rocket_fuel = 0.0

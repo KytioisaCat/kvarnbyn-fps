@@ -40,7 +40,7 @@ static func get_sound(sound_name: String) -> AudioStreamWAV:
 		"head": s = _tone(0.11, 2600.0, 0.4, 25.0)
 		"kill": s = _tone(0.16, 1400.0, 0.35, 18.0)
 		"hurt": s = _thud(0.18)
-		"step": s = _step()
+		"step", "step_grass", "step_grit", "step_stone": s = _step(sound_name)
 		"alarm": s = _alarm()
 		"good": s = _chord([523.0, 659.0, 784.0], 0.6)
 		"bad": s = _chord([196.0, 233.0, 277.0], 0.9)
@@ -105,16 +105,42 @@ static func _thud(length: float) -> AudioStreamWAV:
 		x[i] = (sin(TAU * 70.0 * t) * 0.8 + rng.randf_range(-1, 1) * 0.3) * exp(-t * 22.0)
 	return _wav(_lowpass(x, 0.2))
 
-static func _step() -> AudioStreamWAV:
-	var n := int(RATE * 0.09)
-	var x := PackedFloat32Array()
-	x.resize(n)
+static func step_for_surface(mesh_name: String) -> String:
+	var surface := mesh_name.to_lower()
+	if "gravel" in surface or "playground" in surface or "col_trail" in surface:
+		return "step_grit"
+	if "col_terrain" in surface or "col_soil" in surface or "green_verges" in surface or "raised_plot" in surface:
+		return "step_grass"
+	if "setts" in surface or "col_paving" in surface or "col_stairs" in surface:
+		return "step_stone"
+	return "step"
+
+static func _step(surface: String) -> AudioStreamWAV:
+	var samples := PackedFloat32Array()
+	samples.resize(int(RATE * 0.22))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
-	for i in range(n):
+	var filtered := 0.0
+	for i in range(samples.size()):
 		var t := float(i) / RATE
-		x[i] = rng.randf_range(-1, 1) * exp(-t * 45.0) * 0.35
-	return _wav(_lowpass(x, 0.12))
+		var noise := rng.randf_range(-1.0, 1.0)
+		filtered += 0.14 * (noise - filtered)
+		var attack := minf(t * 600.0, 1.0)
+		var heel := sin(TAU * 90.0 * t) * exp(-t * 47.0)
+		var toe := maxf(0.0, t - 0.052)
+		var scuff := minf(toe * 130.0, 1.0) * exp(-toe * 34.0)
+		match surface:
+			"step_grass":
+				samples[i] = 0.19 * heel + filtered * (0.29 * exp(-t * 24.0) + 0.46 * scuff)
+			"step_grit":
+				var grains := pow(absf(noise), 9.0) * noise
+				samples[i] = 0.21 * heel + grains * (0.44 * exp(-t * 32.0) + 0.4 * scuff)
+			"step_stone":
+				samples[i] = 0.32 * heel + noise * 0.47 * exp(-t * 135.0) + sin(TAU * 720.0 * t) * 0.11 * exp(-t * 72.0)
+			_:
+				samples[i] = 0.27 * heel + (0.48 * filtered + 0.16 * noise) * exp(-t * 48.0)
+		samples[i] *= attack * minf((samples.size()-1-i) / 96.0, 1.0)
+	return _wav(samples)
 
 static func _alarm() -> AudioStreamWAV:
 	var n := int(RATE * 0.6)

@@ -33,6 +33,12 @@ tills tokens tar slut mitt i ett pass. Den här filen är hur ni lämnar över t
 
 ---
 
+## 2026-11-30 — Codex — fotsteg på olika underlag
+
+**Klart:** gång och landning väljer mellan asfalt/hård standardyta, gatsten, grus/sand och mjuk terräng. Stegrytm från verklig förflyttning. Tysta gångprov vid Kvarnbyparken, Royens gata och Götaforsliden, samt kontroll av gångfysiken. Ljudprov i `v2/kvarnbyn/evidence/ljud/fotsteg.wav`. Den sammanhängande terrängmeshen får samma mjuka ljud även där berget ligger bart.
+
+---
+
 ## 2026-11-30 — Codex — Kvarnbyparken och gatubeläggningarna
 
 **Klart:** Kajsa och Pax vid kvarnstenen, kartmarkör, gungdjur, parkkrona, etage vid lekytan, planare mark vid Kvarnbygården och två parkeringar. Gatsten på Royens gata och båglagd smågatsten vid Gamla torget. Bildkällor och tolkningar i reference/kvarnbyparken och reference/gatsten.
