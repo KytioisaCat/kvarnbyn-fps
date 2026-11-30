@@ -33,6 +33,12 @@ tills tokens tar slut mitt i ett pass. Den här filen är hur ni lämnar över t
 
 ---
 
+## 2026-11-30 — Codex — händelseljud
+
+**Klart:** 15 egenproducerade ljudklipp. Tre skottvarianter vardera nära och långt bort, tre omladdningsljud, separata områdessignaler och gripklons fäste, miss, vinsch och släpp. Packade klipp och ägarbyten provade med tyst Godot. Vapen- och gripkloprov godkända. Lyssningsprov i `evidence/ljud/handelser.wav`.
+
+---
+
 ## 2026-11-30 — Codex — fotsteg på olika underlag
 
 **Klart:** gång och landning väljer mellan asfalt/hård standardyta, gatsten, grus/sand och mjuk terräng. Stegrytm från verklig förflyttning. Tysta gångprov vid Kvarnbyparken, Royens gata och Götaforsliden, samt kontroll av gångfysiken. Ljudprov i `v2/kvarnbyn/evidence/ljud/fotsteg.wav`. Den sammanhängande terrängmeshen får samma mjuka ljud även där berget ligger bart.

@@ -35,6 +35,7 @@ var ally_reinf_t := 0.0
 var respawn_t := 0.0
 var elapsed := 0.0
 var spawn_point := Vector3.ZERO
+var area_voice := AudioStreamPlayer.new()
 var ui_voice: AudioStreamPlayer
 
 func setup(p_world: Node3D, p_player: CharacterBody3D, p_fx: Node3D, p_hud: Control) -> bool:
@@ -55,6 +56,8 @@ func setup(p_world: Node3D, p_player: CharacterBody3D, p_fx: Node3D, p_hud: Cont
 	ui_voice = AudioStreamPlayer.new()
 	ui_voice.volume_db = -6.0
 	add_child(ui_voice)
+	area_voice.volume_db = -8.0
+	add_child(area_voice)
 	for c in cfg["caps"]:
 		var p: Array = c["position"]
 		var cap := {"id": c["id"], "name": c["name"], "pos": Vector3(p[0], p[1], p[2]), "radius": float(c["radius"]),
@@ -252,6 +255,10 @@ func _play(sound_name: String) -> void:
 	ui_voice.stream = SFX.get_sound(sound_name)
 	ui_voice.play()
 
+func _area_changed(friendly: bool) -> void:
+	area_voice.stream = SFX.get_sound("zone_won" if friendly else "zone_lost")
+	area_voice.play()
+
 func _physics_process(delta: float) -> void:
 	if not running or over:
 		for cap in caps:
@@ -339,7 +346,7 @@ func _update_caps(delta: float) -> void:
 				cap["owner"] = "enemy"
 				cap["progress"] = 1.0
 				if hud: hud.feed("Fienden har tagit %s!" % cap["name"])
-				_play("bad")
+				_area_changed(false)
 				if cap["id"] == cfg.get("base_cap", "C"):
 					_end(false)
 					return
@@ -351,7 +358,7 @@ func _update_caps(delta: float) -> void:
 				if cap["owner"] == "enemy":
 					cap["owner"] = "friendly"
 					if hud: hud.feed("%s återtaget! Frontlinjen flyttas." % cap["name"])
-					_play("good")
+					_area_changed(true)
 		elif e > 0 and f > 0:
 			cap["contested"] = true
 		_paint_cap(cap)

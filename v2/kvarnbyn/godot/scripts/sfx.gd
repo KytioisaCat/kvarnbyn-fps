@@ -1,9 +1,30 @@
 extends RefCounted
 
-## Procedurella ljud (inga nedladdade ljudfiler): syntetiseras som 16-bitars PCM vid start.
-## Skott = brusknall med snabb avklingning + lågt dunk + kort eko; avlägsna skott lågpassas.
+## Egenproducerade ljudeffekter och syntetiserade signaler.
 
 const RATE := 22050
+const CLIPS := {
+	"mag_out": preload("res://audio/mag_out.wav"),
+	"mag_in": preload("res://audio/mag_in.wav"),
+	"bolt": preload("res://audio/bolt.wav"),
+	"hook_catch": preload("res://audio/hook_catch.wav"),
+	"hook_miss": preload("res://audio/hook_miss.wav"),
+	"hook_release": preload("res://audio/hook_release.wav"),
+	"winch": preload("res://audio/winch.wav"),
+	"zone_won": preload("res://audio/zone_won.wav"),
+	"zone_lost": preload("res://audio/zone_lost.wav"),
+}
+const NEAR_SHOTS := [
+	preload("res://audio/shot_0.wav"),
+	preload("res://audio/shot_1.wav"),
+	preload("res://audio/shot_2.wav"),
+]
+const DISTANT_SHOTS := [
+	preload("res://audio/distant_0.wav"),
+	preload("res://audio/distant_1.wav"),
+	preload("res://audio/distant_2.wav"),
+]
+static var _shot_index := [0, 0]
 static var _cache := {}
 
 static func _wav(samples: PackedFloat32Array) -> AudioStreamWAV:
@@ -26,16 +47,19 @@ static func _lowpass(x: PackedFloat32Array, a: float) -> PackedFloat32Array:
 	return x
 
 static func get_sound(sound_name: String) -> AudioStreamWAV:
+	if sound_name == "shot" or sound_name == "shot_far":
+		var far := int(sound_name == "shot_far")
+		var clips := DISTANT_SHOTS if far else NEAR_SHOTS
+		var index: int = _shot_index[far]
+		_shot_index[far] = (index + 1) % clips.size()
+		return clips[index]
+	if CLIPS.has(sound_name):
+		return CLIPS[sound_name]
 	if _cache.has(sound_name):
 		return _cache[sound_name]
 	var s: AudioStreamWAV
 	match sound_name:
-		"shot": s = _shot(0.42, 1.0, 0.0)
-		"shot_far": s = _shot(0.55, 0.6, 0.12)
 		"empty": s = _click(0.035, 1800.0, 0.5)
-		"mag_out": s = _clack(0.09, 520.0)
-		"mag_in": s = _clack(0.12, 760.0)
-		"bolt": s = _clack(0.14, 380.0)
 		"hit": s = _tone(0.045, 1900.0, 0.35, 60.0)
 		"head": s = _tone(0.11, 2600.0, 0.4, 25.0)
 		"kill": s = _tone(0.16, 1400.0, 0.35, 18.0)
@@ -47,24 +71,6 @@ static func get_sound(sound_name: String) -> AudioStreamWAV:
 	_cache[sound_name] = s
 	return s
 
-static func _shot(length: float, gain: float, lowpass: float) -> AudioStreamWAV:
-	var n := int(RATE * length)
-	var x := PackedFloat32Array()
-	x.resize(n)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	for i in range(n):
-		var t := float(i) / RATE
-		var crack := rng.randf_range(-1, 1) * exp(-t * 55.0)
-		var body := sin(TAU * 90.0 * t * (1.0 - t * 1.6)) * exp(-t * 18.0) * 0.9
-		var tail := rng.randf_range(-1, 1) * exp(-t * 7.0) * 0.22
-		x[i] = (crack + body + tail) * gain
-	if lowpass > 0.0:
-		x = _lowpass(x, lowpass)
-		for i in range(n):
-			x[i] *= 3.2
-	return _wav(x)
-
 static func _click(length: float, freq: float, gain: float) -> AudioStreamWAV:
 	var n := int(RATE * length)
 	var x := PackedFloat32Array()
@@ -72,17 +78,6 @@ static func _click(length: float, freq: float, gain: float) -> AudioStreamWAV:
 	for i in range(n):
 		var t := float(i) / RATE
 		x[i] = sin(TAU * freq * t) * exp(-t * 120.0) * gain
-	return _wav(x)
-
-static func _clack(length: float, freq: float) -> AudioStreamWAV:
-	var n := int(RATE * length)
-	var x := PackedFloat32Array()
-	x.resize(n)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = int(freq)
-	for i in range(n):
-		var t := float(i) / RATE
-		x[i] = (rng.randf_range(-1, 1) * 0.6 + sin(TAU * freq * t) * 0.5 + sin(TAU * freq * 2.7 * t) * 0.25) * exp(-t * 60.0) * 0.6
 	return _wav(x)
 
 static func _tone(length: float, freq: float, gain: float, decay: float) -> AudioStreamWAV:

@@ -2,6 +2,7 @@ extends Node3D
 
 ## En motordriven, mjuk lina: invevning + tangentiell styrning. Ingen teleportering.
 ## Svingens energi kommer från vinschen och spelaren; släpp ändrar aldrig hastigheten.
+const SFX = preload("res://scripts/sfx.gd")
 const MIN_DISTANCE := 2.0
 
 var player: CharacterBody3D
@@ -16,9 +17,16 @@ var feedback := ""
 var feedback_time := 0.0
 var cable: MeshInstance3D
 var marker: MeshInstance3D
+var mechanism := AudioStreamPlayer.new()
+var motor := AudioStreamPlayer.new()
 
 func _ready() -> void:
 	top_level = true
+	mechanism.volume_db = -9.0
+	add_child(mechanism)
+	motor.stream = SFX.get_sound("winch")
+	motor.volume_db = -17.0
+	add_child(motor)
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color("dac28b")
 	material.roughness = 0.6
@@ -58,6 +66,7 @@ func try_attach() -> bool:
 		return false
 	var hit := cast_target()
 	if hit.is_empty() or harness().distance_to(hit.position) < MIN_DISTANCE:
+		play_mechanism("hook_miss")
 		feedback = "Ingen fästpunkt inom %d m" % roundi(player.movement.get_value("reach"))
 		feedback_time = 0.8
 		return false
@@ -71,6 +80,8 @@ func try_attach() -> bool:
 	attached = true
 	player.momentum_mode = true
 	feedback_time = 0.0
+	play_mechanism("hook_catch")
+	motor.play()
 	show_cable(true)
 	return true
 
@@ -81,7 +92,14 @@ func poll(held: bool) -> void:
 		release()
 	held_last = held
 
+func play_mechanism(cue: String) -> void:
+	mechanism.stream = SFX.get_sound(cue)
+	mechanism.play()
+
 func release() -> void:
+	if attached:
+		motor.stop()
+		play_mechanism("hook_release")
 	attached = false
 	anchor_body = null
 	show_cable(false)
@@ -112,6 +130,8 @@ func accelerate(wish: Vector3, delta: float) -> void:
 		release()
 		return
 	rope_length = maxf(1.3, rope_length - player.movement.get_value("reel_speed") * delta)
+	if rope_length <= 1.3 and motor.playing:
+		motor.stop()
 	var inward := player.velocity.dot(radial)
 	var tangent := player.velocity - radial * inward
 	if distance > rope_length - 0.25:

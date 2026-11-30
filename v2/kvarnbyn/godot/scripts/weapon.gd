@@ -275,6 +275,7 @@ func _fire() -> void:
 	shots += 1
 	fire_cd = 60.0 / rpm
 	kick = 1.0
+	shot_voice.stream = SFX.get_sound("shot")
 	shot_voice.pitch_scale = randf_range(0.95, 1.05)
 	shot_voice.play()
 	flash_t = 0.045
