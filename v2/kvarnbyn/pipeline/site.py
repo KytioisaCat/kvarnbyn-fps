@@ -762,6 +762,9 @@ site = dict(park_millstone_xz=park['millstone_xz'], meta=dict(note='Markytor fö
             stalliden=stalliden.metadata(), stalliden_mesh_kinds=stalliden_mesh_kinds, stalliden_collision_only=stalliden_collision_only,
             terrain_overrides=terrain_overrides, authored_supports=supports,
             planter_kerbs=planter_kerbs, authored_trees=authored_trees, shrubs=shrubs)
+from garden_levels import levels as garden_levels
+garden_outlines = json.loads((DATA.parent/'reference/gorjelyck/gardens.json').read_text())
+site['garden_levels'] = garden_levels(garden_outlines, fine, city['buildings'], meshes)
 site['river_flow_profiles'] = [dict(id='river-profile-'+str(i),
     points_xyz=[[round(float(x),4),round(float(y-Y_OFFSET),4),round(float(z),4)]
                 for (x,z),y in zip(shapely.get_coordinates(line),heights)])

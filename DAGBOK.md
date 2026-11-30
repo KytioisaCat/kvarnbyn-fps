@@ -33,6 +33,12 @@ tills tokens tar slut mitt i ett pass. Den här filen är hur ni lämnar över t
 
 ---
 
+## 2026-11-30 — Codex — startkvarterets trädgårdar
+
+**Klart:** åtta grönytor vid Görjelycksgatan/Åldermansgatan omformade till 18 gräsplan med stenkant, ca 528 m². Gräsytorna avlästa i ortofoto, nivåindelningen tolkad. Fem gatubilder granskade. Ett golvprov per nivå i exporterad app, gatu- och takgeometriprov godkända. Bilder i evidence/gorjelyck/garden-levels. Uppdaterad lokal app öppnad. Föregående version finns i v2/.tools/kvarnbyn-startgardar-20261130/previous.
+
+---
+
 ## 2026-11-30 — Codex — fors och lövsus
 
 **Klart:** strömmande vatten av kurt och lövsus av teadrinker. Två korsfadade loopar får nivå efter lyssnarens avstånd till vattnets fallsträckor respektive trädkronorna. Ljudkrediter i spelet. Fyra platser provade i Mac-exporten. Vattnets nivåstyrning från Forsebron uppåt: −5, −20, −28 och −42 dB. Ljudprov i `evidence/ljud/fors-och-lov.wav`.

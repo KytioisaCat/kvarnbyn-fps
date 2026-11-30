@@ -145,6 +145,8 @@ Prioriteringsförslag efter Joels fråga om återstående plan. Fas A/B och kvä
 
 ## Klart
 
+- [x] 2026-11-30 — Startkvarterets första åtta terrasserade grönytor, provade i Mac-appen.
+
 - [x] 2026-11-30 — Inspelat forsbrus längs ån och vind i trädkronorna.
 
 - [x] 2026-11-30 — Ommix med inspelade skott, kedja och mekanik samt överlappande skottklang.

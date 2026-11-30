@@ -1,0 +1,71 @@
+[
+ {
+  "id": "ald-white-west",
+  "name": "Startkvarteret – vita trähuset",
+  "camera_xz": [
+   343.417,
+   156.42
+  ],
+  "target_xz": [
+   351.02,
+   155.3
+  ],
+  "target_above_camera_m": -0.45,
+  "fov_degrees": 66
+ },
+ {
+  "id": "ald-white-east",
+  "name": "Åldermansgatan – vita verandan",
+  "camera_xz": [
+   364.65,
+   169.42
+  ],
+  "target_xz": [
+   361.35,
+   158.09
+  ],
+  "target_above_camera_m": -0.45,
+  "fov_degrees": 66
+ },
+ {
+  "id": "ald-red",
+  "name": "Åldermansgatan – röda trähuset",
+  "camera_xz": [
+   364.65,
+   169.42
+  ],
+  "target_xz": [
+   378.49,
+   168.92
+  ],
+  "target_above_camera_m": -0.45,
+  "fov_degrees": 66
+ },
+ {
+  "id": "ald-yellow",
+  "name": "Åldermansgatan – gula trähuset",
+  "camera_xz": [
+   336.5,
+   164.6
+  ],
+  "target_xz": [
+   312.86,
+   191.4
+  ],
+  "target_above_camera_m": -0.45,
+  "fov_degrees": 66
+ },
+ {
+  "id": "gorjelyck-nedre",
+  "camera_xz": [
+   341,
+   144
+  ],
+  "target_xz": [
+   332,
+   137
+  ],
+  "target_above_camera_m": -0.6,
+  "fov_degrees": 67
+ }
+]

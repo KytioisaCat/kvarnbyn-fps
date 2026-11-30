@@ -175,6 +175,7 @@ for k in range(CZ - 1):
 log('terräng kuliss klar')
 
 terrain_details.build_terraces(K, M, ground, json.loads((HERE/'reference/gotafors/terraces.json').read_text()))
+terrain_details.build_gardens(K, M, ground, SITE['garden_levels'])
 park_reference = json.loads((HERE/'reference/kvarnbyparken/park.json').read_text())
 terrain_details.build_terraces(K, M, ground, park_reference['terraces'])
 park_details.millstone(K, M, ground, SITE['park_millstone_xz'])

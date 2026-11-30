@@ -55,3 +55,13 @@ inte en fritt flygande kamera. Rörelsevärden, världslager och stridsregler be
 Bildgranskningen fångade ett felplacerat vindsfönster vid den vita östra delen.
 Det renderas inte innan dess sammanfogade deltak har lösts; ett observerat fönster
 ska inte sväva framför ett antaget takplan.
+
+## Terrasserade trädgårdar, 2026-11-30
+
+Åtta gräsytor vid startkorsningen och längre ner på Görjelycksgatan har fått
+18 gångbara plan med stenkant. Ytorna i gardens.json är skissade efter gräs,
+hustak och infarter i Lantmäteriets ortofoto 2024 (CC BY 4.0). Panoramat
+från 2024 belägger stenmurar som del av gatumiljön. Etageindelningen och
+stenkanternas form och höjd är en gestaltning utifrån spelterrängen.
+Gatans och husens geometri klipps bort innan gräsplanen skapas.
+garden-views.json anger fem vyer från gatan.

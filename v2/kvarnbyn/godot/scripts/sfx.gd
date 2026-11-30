@@ -86,7 +86,7 @@ static func step_for_surface(mesh_name: String) -> String:
 	var surface := mesh_name.to_lower()
 	if "gravel" in surface or "playground" in surface or "col_trail" in surface:
 		return "step_grit"
-	if "col_terrain" in surface or "col_soil" in surface or "green_verges" in surface or "raised_plot" in surface:
+	if surface.begins_with("col_garden_") or "col_terrain" in surface or "col_soil" in surface or "green_verges" in surface or "raised_plot" in surface:
 		return "step_grass"
 	if "setts" in surface or "col_paving" in surface or "col_stairs" in surface:
 		return "step_stone"

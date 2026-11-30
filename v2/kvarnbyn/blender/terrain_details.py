@@ -103,3 +103,31 @@ def build_terraces(kit, materials, ground, strips):
         for cap in (profiles[0][::-1], profiles[-1]):
             kit.face(name, materials['stone'], cap)
             kit.face('COL_'+name, materials['collision'], cap)
+
+
+def build_gardens(kit, materials, ground, levels):
+    """Level lawns with narrow granite caps. Their visible tops are walkable."""
+    for level in levels:
+        name = 'Garden_' + level['garden']
+        top = level['top']
+        for key, mat in [('grass','grass'), ('cap','stone')]:
+            tile = materials[mat]['tile_size_m']
+            for triangle in level[key]:
+                pts = [(x,-z,top) for x,z in triangle]
+                uv = [(x/tile,-z/tile) for x,z in triangle]
+                kit.face(name, materials[mat], pts, uv)
+                kit.face('COL_'+name, materials['collision'], pts)
+        for ring in level['sides']:
+            station = 0.
+            for a,b in zip(ring,ring[1:]):
+                length = math.dist(a,b)
+                if length < .001:
+                    continue
+                toe_a, toe_b = ground(*a)-.22, ground(*b)-.22
+                pts = [(a[0],-a[1],top),(a[0],-a[1],toe_a),
+                       (b[0],-b[1],toe_b),(b[0],-b[1],top)]
+                tile = materials['stone']['tile_size_m']
+                uv = [(s/tile,y/tile) for s,y in [(station,top),(station,toe_a),
+                      (station+length,toe_b),(station+length,top)]]
+                kit.face(name, materials['stone'], pts, uv)
+                station += length
