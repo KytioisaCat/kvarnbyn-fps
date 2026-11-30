@@ -1,9 +1,16 @@
 extends RefCounted
 
-## Egenproducerade ljudeffekter och syntetiserade signaler.
+## Bearbetade inspelningar och procedurella fotsteg. Källor i audio/CREDITS.txt.
 
 const RATE := 22050
 const CLIPS := {
+	"empty": preload("res://audio/empty_click.wav"),
+	"hit": preload("res://audio/impact.wav"),
+	"head": preload("res://audio/head_impact.wav"),
+	"kill": preload("res://audio/last_impact.wav"),
+	"alarm": preload("res://audio/alert.wav"),
+	"good": preload("res://audio/zone_won.wav"),
+	"bad": preload("res://audio/zone_lost.wav"),
 	"mag_out": preload("res://audio/mag_out.wav"),
 	"mag_in": preload("res://audio/mag_in.wav"),
 	"bolt": preload("res://audio/bolt.wav"),
@@ -59,35 +66,10 @@ static func get_sound(sound_name: String) -> AudioStreamWAV:
 		return _cache[sound_name]
 	var s: AudioStreamWAV
 	match sound_name:
-		"empty": s = _click(0.035, 1800.0, 0.5)
-		"hit": s = _tone(0.045, 1900.0, 0.35, 60.0)
-		"head": s = _tone(0.11, 2600.0, 0.4, 25.0)
-		"kill": s = _tone(0.16, 1400.0, 0.35, 18.0)
 		"hurt": s = _thud(0.18)
 		"step", "step_grass", "step_grit", "step_stone": s = _step(sound_name)
-		"alarm": s = _alarm()
-		"good": s = _chord([523.0, 659.0, 784.0], 0.6)
-		"bad": s = _chord([196.0, 233.0, 277.0], 0.9)
 	_cache[sound_name] = s
 	return s
-
-static func _click(length: float, freq: float, gain: float) -> AudioStreamWAV:
-	var n := int(RATE * length)
-	var x := PackedFloat32Array()
-	x.resize(n)
-	for i in range(n):
-		var t := float(i) / RATE
-		x[i] = sin(TAU * freq * t) * exp(-t * 120.0) * gain
-	return _wav(x)
-
-static func _tone(length: float, freq: float, gain: float, decay: float) -> AudioStreamWAV:
-	var n := int(RATE * length)
-	var x := PackedFloat32Array()
-	x.resize(n)
-	for i in range(n):
-		var t := float(i) / RATE
-		x[i] = sin(TAU * freq * t) * exp(-t * decay) * gain
-	return _wav(x)
 
 static func _thud(length: float) -> AudioStreamWAV:
 	var n := int(RATE * length)
@@ -136,25 +118,3 @@ static func _step(surface: String) -> AudioStreamWAV:
 				samples[i] = 0.27 * heel + (0.48 * filtered + 0.16 * noise) * exp(-t * 48.0)
 		samples[i] *= attack * minf((samples.size()-1-i) / 96.0, 1.0)
 	return _wav(samples)
-
-static func _alarm() -> AudioStreamWAV:
-	var n := int(RATE * 0.6)
-	var x := PackedFloat32Array()
-	x.resize(n)
-	for i in range(n):
-		var t := float(i) / RATE
-		var f := 520.0 if t < 0.25 else 392.0
-		x[i] = sign(sin(TAU * f * t)) * 0.18 * (1.0 - smoothstep(0.5, 0.6, t))
-	return _wav(_lowpass(x, 0.3))
-
-static func _chord(freqs: Array, length: float) -> AudioStreamWAV:
-	var n := int(RATE * length)
-	var x := PackedFloat32Array()
-	x.resize(n)
-	for i in range(n):
-		var t := float(i) / RATE
-		var v := 0.0
-		for k in range(freqs.size()):
-			v += sin(TAU * float(freqs[k]) * t) * (1.0 if t > k * 0.08 else 0.0)
-		x[i] = v / freqs.size() * 0.45 * exp(-t * 2.2)
-	return _wav(x)

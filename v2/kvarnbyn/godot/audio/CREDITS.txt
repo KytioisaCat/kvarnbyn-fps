@@ -1,0 +1,17 @@
+Försvara Kvarnbyn — inspelade ljudeffekter
+
+Gunshot Sounds — Vincent Sevedge (Tabasco), © 2009.
+https://lpc.opengameart.org/content/gunshot-sounds
+Licens enligt källarkivets creativecommons.txt: Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+Utdrag ur sks.wav och mosin.wav är klippta, filtrerade, tonhöjdsändrade och mixade med efterklang.
+
+Gun Reload Sound Effects och Mechanical Sounds — Brian MacIntosh (BMacZero), CC0.
+https://opengameart.org/content/gun-reload-sound-effects
+https://opengameart.org/content/mechanical-sounds
+
+Chain winch sounds — bart, CC0.
+https://opengameart.org/content/chain-winch-sounds
+
+Mekanik och vinsch har klippts, filtrerats och lagrats i nya mixar för omladdning, gripklo,
+träffåterkoppling och områdesbyten.

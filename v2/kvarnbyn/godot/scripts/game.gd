@@ -369,7 +369,9 @@ func _end(won: bool) -> void:
 	over = true
 	victory = won
 	running = false
-	_play("good" if won else "bad")
+	var ending := "good" if won else "bad"
+	if not area_voice.playing or area_voice.stream != SFX.get_sound(ending):
+		_play(ending)
 	ended.emit(won)
 
 func state() -> Dictionary:

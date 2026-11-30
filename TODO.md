@@ -145,6 +145,8 @@ Prioriteringsförslag efter Joels fråga om återstående plan. Fas A/B och kvä
 
 ## Klart
 
+- [x] 2026-11-30 — Ommix med inspelade skott, kedja och mekanik samt överlappande skottklang.
+
 - [x] 2026-11-30 — Ljud för omladdning, skottvariation, vunnet/förlorat område och gripklons olika lägen.
 
 - [x] 2026-11-30 — Underlagsberoende gång- och landningsljud, provade i spelvärlden vid fyra ytor.

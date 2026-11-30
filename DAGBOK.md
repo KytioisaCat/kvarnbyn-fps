@@ -33,6 +33,12 @@ tills tokens tar slut mitt i ett pass. Den här filen är hur ni lämnar över t
 
 ---
 
+## 2026-11-30 — Codex — inspelat ljudlandskap
+
+**Klart:** omladdning och gripklo bygger på mekanik- och kedjeljud, skotten på inspelningar av Vincent Sevedge. Överlappande utklingning för närskott. Inspelade metallager ersätter tonerna för områdesbyten och träffar. Källor och licenser i `godot/audio/CREDITS.txt`. Uppdaterat 17-sekunders ljudprov. Kontrollerat områdesbyten, ljudvarianter och gripklons loop i exporterad version. Alla 13 vapenprov godkända.
+
+---
+
 ## 2026-11-30 — Codex — händelseljud
 
 **Klart:** 15 egenproducerade ljudklipp. Tre skottvarianter vardera nära och långt bort, tre omladdningsljud, separata områdessignaler och gripklons fäste, miss, vinsch och släpp. Packade klipp och ägarbyten provade med tyst Godot. Vapen- och gripkloprov godkända. Lyssningsprov i `evidence/ljud/handelser.wav`.

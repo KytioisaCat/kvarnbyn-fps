@@ -38,7 +38,8 @@ var muzzle_point: Node3D
 var flash_light: OmniLight3D
 var flash_mesh: MeshInstance3D
 var flash_t := 0.0
-var shot_voice: AudioStreamPlayer
+var shot_voices: Array[AudioStreamPlayer] = []
+var shot_index := 0
 var mech_voice: AudioStreamPlayer
 var hit_voice: AudioStreamPlayer
 var reload_events: Array = []
@@ -66,7 +67,8 @@ func _ready() -> void:
 	model.scale = Vector3.ONE * SCALE
 	add_child(model)
 	_build_rifle()
-	shot_voice = _voice(SFX.get_sound("shot"), -3.0)
+	for i in range(10):
+		shot_voices.append(_voice(null, -5.0))
 	mech_voice = _voice(SFX.get_sound("mag_out"), -6.0)
 	hit_voice = _voice(SFX.get_sound("hit"), -6.0)
 	position = HIP
@@ -275,6 +277,8 @@ func _fire() -> void:
 	shots += 1
 	fire_cd = 60.0 / rpm
 	kick = 1.0
+	var shot_voice := shot_voices[shot_index]
+	shot_index = (shot_index + 1) % shot_voices.size()
 	shot_voice.stream = SFX.get_sound("shot")
 	shot_voice.pitch_scale = randf_range(0.95, 1.05)
 	shot_voice.play()
