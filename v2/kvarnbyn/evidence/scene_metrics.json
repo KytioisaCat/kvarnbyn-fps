@@ -2,10 +2,10 @@
  "objects": 10513,
  "meshes": 5536,
  "materials": 205,
- "triangles_excl_trees": 2251208,
+ "triangles_excl_trees": 2251198,
  "trees": 1562,
  "authored_trees": 10,
  "shrubs": 83,
  "raw_glb_mb": 249.7,
- "seconds": 38.1
+ "seconds": 39.5
 }

@@ -33,6 +33,12 @@ tills tokens tar slut mitt i ett pass. Den här filen är hur ni lämnar över t
 
 ---
 
+## 2026-11-30 — Codex — marknivåer runt bostadshusen
+
+**Klart:** terrängnätet kring elva hus i startkvarteret ansluter till husens sockelhöjder med flackare mark och gradvisa övergångar till backen. På 564 jämförda provpunkter utanför hus och tidigare gräsplan sjönk medianlutningen från 8,1 till 3,8 procent. Vegetationens höjder följer terrängändringen. Gatukontroll och elva golvprov på själva terrängmeshen i Mac-exporten godkända. Fem gatubilder granskade. Föregående app i v2/.tools/kvarnbyn-marknivaer-20261130/previous.
+
+---
+
 ## 2026-11-30 — Codex — startkvarterets trädgårdar
 
 **Klart:** åtta grönytor vid Görjelycksgatan/Åldermansgatan omformade till 18 gräsplan med stenkant, ca 528 m². Gräsytorna avlästa i ortofoto, nivåindelningen tolkad. Fem gatubilder granskade. Ett golvprov per nivå i exporterad app, gatu- och takgeometriprov godkända. Bilder i evidence/gorjelyck/garden-levels. Uppdaterad lokal app öppnad. Föregående version finns i v2/.tools/kvarnbyn-startgardar-20261130/previous.

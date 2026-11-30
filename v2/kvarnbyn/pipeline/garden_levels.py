@@ -64,3 +64,36 @@ def levels(outlines, terrain, buildings, meshes):
                 result.append(dict(garden=name, top=top, grass=triangles(inner),
                                    cap=triangles(strip.difference(inner)), sides=sides))
     return result
+
+
+def grade_house_ground(x, z, heights, buildings, pads, protected):
+    """Shape the terrain itself near selected foundations, keeping paths and
+    the outer edges of yards tied into the original hillside."""
+    original = heights.copy()
+    weights = np.zeros_like(heights)
+    targets = np.zeros_like(heights)
+    influence = np.zeros_like(heights)
+    for building in buildings:
+        width = pads.get(building['id'])
+        if width is None:
+            continue
+        footprint = Polygon(building.get('build_footprint_xz', building['footprint_xz']))
+        bounds = footprint.buffer(width + 4).bounds
+        indices = np.flatnonzero((x >= bounds[0]) & (x <= bounds[2]) &
+                                 (z >= bounds[1]) & (z <= bounds[3]))
+        points = shapely.points(x[indices], z[indices])
+        d = shapely.distance(points, footprint)
+        t = np.clip((width + 4 - d) / 4, 0, 1)
+        strength = t*t*(3-2*t)
+        # A shallow fall near the foundation, followed by a blended grass bank.
+        level = building['base_height_raw_m'] - .13 - .015*d
+        proximity = strength / (1+d)**2
+        weights[indices] += proximity
+        targets[indices] += proximity*level
+        influence[indices] = np.maximum(influence[indices], strength)
+    active = weights > 0
+    clearance = shapely.distance(shapely.points(x[active], z[active]), protected)
+    tie = np.clip((clearance - 1.5)/3, 0, 1)
+    change = np.clip(targets[active]/weights[active] - original[active], -1.6, 1.6)
+    heights[active] += change * influence[active] * tie*tie*(3-2*tie)
+    return heights - original

@@ -65,3 +65,12 @@ från 2024 belägger stenmurar som del av gatumiljön. Etageindelningen och
 stenkanternas form och höjd är en gestaltning utifrån spelterrängen.
 Gatans och husens geometri klipps bort innan gräsplanen skapas.
 garden-views.json anger fem vyer från gatan.
+
+### Terrängen runt husen
+
+Vid de elva bostadshusen i house-ground.json formas markens eget tvåmetersnät
+kring respektive sockelhöjd. Värdet per hus är bredden i meter på den inre
+zonen. Utanför den får ursprungshöjden gradvis större vikt längs fyra meter.
+Tomter som möts delar övergång. Gata, gångstråk och stig har företräde, och
+träd på påverkad mark flyttas lika mycket som terrängen under dem. Urval,
+bredd och övergång är tolkningar av tomterna i spelet, inte inmätta markplan.

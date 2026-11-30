@@ -23,6 +23,7 @@ from shapely.ops import unary_union, substring
 from shapely.strtree import STRtree
 import mapbox_earcut as earcut
 
+from garden_levels import grade_house_ground, levels as garden_levels
 from common import ZONE, BACKDROP, DATA, Y_OFFSET, raw_height, land_class
 from terrain_cover import exposure
 from road_layout import corridor
@@ -333,7 +334,11 @@ def distance_to(geom, x, z):
 
 
 # ---------- terräng ----------
+house_pads = json.loads((DATA.parent/'reference/gorjelyck/house-ground.json').read_text())
+house_delta = None
+
 def terrain_grid(bounds, step, conform):
+    global house_delta
     x0, z0, x1, z1 = bounds
     xs = np.arange(math.floor(x0 / step) * step, x1 + step, step)
     zs = np.arange(math.floor(z0 / step) * step, z1 + step, step)
@@ -372,6 +377,8 @@ def terrain_grid(bounds, step, conform):
         apron = (distance < 3.5) & (shapely.distance(shapely.points(xf, zf), urban) > .6)
         blend = np.clip((3.5-distance[apron])/2., 0., 1.)
         H[apron] += (house['base_height_raw_m']-.12-H[apron])*blend
+        house_delta = grade_house_ground(xf, zf, H, city['buildings'], house_pads,
+                                        urban.union(walkway).union(trail)).reshape(X.shape)
     xf, zf = X.ravel(), Z.ravel()
     cls = land_class(xf, zf)
     # Physical slope before any street/river grading: appearance cannot alter
@@ -762,13 +769,22 @@ site = dict(park_millstone_xz=park['millstone_xz'], meta=dict(note='Markytor fö
             stalliden=stalliden.metadata(), stalliden_mesh_kinds=stalliden_mesh_kinds, stalliden_collision_only=stalliden_collision_only,
             terrain_overrides=terrain_overrides, authored_supports=supports,
             planter_kerbs=planter_kerbs, authored_trees=authored_trees, shrubs=shrubs)
-from garden_levels import levels as garden_levels
 garden_outlines = json.loads((DATA.parent/'reference/gorjelyck/gardens.json').read_text())
 site['garden_levels'] = garden_levels(garden_outlines, fine, city['buildings'], meshes)
 site['river_flow_profiles'] = [dict(id='river-profile-'+str(i),
     points_xyz=[[round(float(x),4),round(float(y-Y_OFFSET),4),round(float(z),4)]
                 for (x,z),y in zip(shapely.get_coordinates(line),heights)])
     for i,(line,stations,heights) in enumerate(river_prof)]
+# Carry local elevation changes into vegetation without changing its authored offsets.
+for tree in trees + authored_trees:
+    fx = (tree[0]-fine['x0'])/fine['step']
+    fz = (tree[2]-fine['z0'])/fine['step']
+    i, k = math.floor(fx), math.floor(fz)
+    if 0 <= i < fine['nx']-1 and 0 <= k < fine['nz']-1:
+        u, v = fx-i, fz-k
+        adjustment = ((1-u)*house_delta[k,i]+u*house_delta[k,i+1])*(1-v) + ((1-u)*house_delta[k+1,i]+u*house_delta[k+1,i+1])*v
+        if adjustment:
+            tree[1] = round(float(tree[1]+adjustment),3)
 # Audio follows the same channel elevations and tree positions as the visible world.
 audio_reaches = []
 for profile in site['river_flow_profiles']:

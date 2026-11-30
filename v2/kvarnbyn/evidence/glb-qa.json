@@ -1,16 +1,16 @@
 {
   "input": "/Users/joel/Workspace/kvarnbyn/v2/kvarnbyn/blender/world_raw.glb",
   "output": "/Users/joel/Workspace/kvarnbyn/v2/kvarnbyn/godot/assets/world.glb",
-  "source_bytes": 249652648,
-  "output_bytes": 212777620,
+  "source_bytes": 249654532,
+  "output_bytes": 212779504,
   "reduction_percent": 14.77,
   "image_source_bytes": 59933884,
   "image_output_bytes": 23060931,
   "image_count": 36,
   "material_count": 197,
   "texture_count": 149,
-  "accessor_count": 19602,
-  "preserved_geometry_buffer_views": 19602,
+  "accessor_count": 19603,
+  "preserved_geometry_buffer_views": 19603,
   "verification": "All non-image bufferViews byte-identical; scene, accessor, mesh, material, texture and node dictionaries equal; image references and world bounds unchanged; all views four-byte aligned.",
   "source_world_bounds": {
     "min": [
@@ -996,5 +996,5 @@
       ]
     }
   ],
-  "elapsed_seconds": 2.212
+  "elapsed_seconds": 2.213
 }
