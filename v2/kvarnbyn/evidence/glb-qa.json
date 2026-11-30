@@ -1,16 +1,16 @@
 {
   "input": "/Users/joel/Workspace/kvarnbyn/v2/kvarnbyn/blender/world_raw.glb",
   "output": "/Users/joel/Workspace/kvarnbyn/v2/kvarnbyn/godot/assets/world.glb",
-  "source_bytes": 245479520,
-  "output_bytes": 211130248,
-  "reduction_percent": 13.99,
-  "image_source_bytes": 56232829,
-  "image_output_bytes": 21885193,
-  "image_count": 34,
-  "material_count": 195,
-  "texture_count": 147,
-  "accessor_count": 19412,
-  "preserved_geometry_buffer_views": 19412,
+  "source_bytes": 249385580,
+  "output_bytes": 212510568,
+  "reduction_percent": 14.79,
+  "image_source_bytes": 59933884,
+  "image_output_bytes": 23060931,
+  "image_count": 36,
+  "material_count": 197,
+  "texture_count": 149,
+  "accessor_count": 19518,
+  "preserved_geometry_buffer_views": 19518,
   "verification": "All non-image bufferViews byte-identical; scene, accessor, mesh, material, texture and node dictionaries equal; image references and world bounds unchanged; all views four-byte aligned.",
   "source_world_bounds": {
     "min": [
@@ -546,6 +546,61 @@
       ]
     },
     {
+      "name": "PavingStones049_1K-JPG_NormalGL",
+      "roles": [
+        "normalTexture"
+      ],
+      "original_dimensions": [
+        1024,
+        1024
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "source_bytes": 2262596,
+      "output_bytes": 758619,
+      "output_mime_type": "image/jpeg",
+      "alpha_preserved": false,
+      "jpeg_quality": 88,
+      "jpeg_chroma_subsampling": "4:4:4",
+      "psnr_db_against_resized_source": 30.425,
+      "normal_angle_degrees": {
+        "sample_count": 16384,
+        "mean": 4.673,
+        "p95": 10.932,
+        "max": 55.818
+      },
+      "image_indices": [
+        19
+      ]
+    },
+    {
+      "name": "PavingStones049_1K-JPG_Color",
+      "roles": [
+        "baseColorTexture"
+      ],
+      "original_dimensions": [
+        1024,
+        1024
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "source_bytes": 1438459,
+      "output_bytes": 417119,
+      "output_mime_type": "image/jpeg",
+      "alpha_preserved": false,
+      "jpeg_quality": 88,
+      "jpeg_chroma_subsampling": "4:2:0",
+      "psnr_db_against_resized_source": 35.067,
+      "normal_angle_degrees": null,
+      "image_indices": [
+        20
+      ]
+    },
+    {
       "name": "white_plaster_rough_01_nor_gl_1k",
       "roles": [
         "normalTexture"
@@ -572,7 +627,7 @@
         "max": 12.667
       },
       "image_indices": [
-        19
+        21
       ]
     },
     {
@@ -597,7 +652,7 @@
       "psnr_db_against_resized_source": 33.441,
       "normal_angle_degrees": null,
       "image_indices": [
-        20
+        22
       ]
     },
     {
@@ -627,7 +682,7 @@
         "max": 12.902
       },
       "image_indices": [
-        21
+        23
       ]
     },
     {
@@ -652,7 +707,7 @@
       "psnr_db_against_resized_source": 46.085,
       "normal_angle_degrees": null,
       "image_indices": [
-        22
+        24
       ]
     },
     {
@@ -682,7 +737,7 @@
         "max": 24.226
       },
       "image_indices": [
-        23
+        25
       ]
     },
     {
@@ -707,7 +762,7 @@
       "psnr_db_against_resized_source": 48.875,
       "normal_angle_degrees": null,
       "image_indices": [
-        24
+        26
       ]
     },
     {
@@ -737,7 +792,7 @@
         "max": 0.0
       },
       "image_indices": [
-        25
+        27
       ]
     },
     {
@@ -762,7 +817,7 @@
       "psnr_db_against_resized_source": "lossless",
       "normal_angle_degrees": null,
       "image_indices": [
-        26
+        28
       ]
     },
     {
@@ -787,7 +842,7 @@
       "psnr_db_against_resized_source": 38.842,
       "normal_angle_degrees": null,
       "image_indices": [
-        27
+        29
       ]
     },
     {
@@ -812,7 +867,7 @@
       "psnr_db_against_resized_source": 51.307,
       "normal_angle_degrees": null,
       "image_indices": [
-        28
+        30
       ]
     },
     {
@@ -837,7 +892,7 @@
       "psnr_db_against_resized_source": 49.904,
       "normal_angle_degrees": null,
       "image_indices": [
-        29
+        31
       ]
     },
     {
@@ -862,7 +917,7 @@
       "psnr_db_against_resized_source": 53.266,
       "normal_angle_degrees": null,
       "image_indices": [
-        30
+        32
       ]
     },
     {
@@ -887,7 +942,7 @@
       "psnr_db_against_resized_source": 37.156,
       "normal_angle_degrees": null,
       "image_indices": [
-        31
+        33
       ]
     },
     {
@@ -912,7 +967,7 @@
       "psnr_db_against_resized_source": 54.856,
       "normal_angle_degrees": null,
       "image_indices": [
-        32
+        34
       ]
     },
     {
@@ -937,9 +992,9 @@
       "psnr_db_against_resized_source": 50.98,
       "normal_angle_degrees": null,
       "image_indices": [
-        33
+        35
       ]
     }
   ],
-  "elapsed_seconds": 2.176
+  "elapsed_seconds": 2.331
 }

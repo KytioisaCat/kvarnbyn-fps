@@ -73,6 +73,18 @@
       ]
     },
     {
+      "id": "kvarnbyparken",
+      "name": "Kvarnbyparken · Kajsa och Pax",
+      "position": [
+        163.5,
+        34.6
+      ],
+      "label_offset": [
+        -188.0,
+        22.0
+      ]
+    },
+    {
       "id": "spawn",
       "name": "Görjelycksgatan",
       "position": [
@@ -108,13 +120,13 @@
   ],
   "source": {
     "city_sha256": "f75c1a7f811e5a1441b07ce764c23d03b09b5339f96dcd0eb133a36f557d817f",
-    "site_sha256": "87ca2603cb8f8a8ec7ccadb534d47b6deac622d3490e72511c0702af92d301c4",
+    "site_sha256": "8763b8bf2f6c9b5140b59ada5c963f162826ebb4e221e94190ef120abef88ce9",
     "method": "Own cartography; rendered surface triangles and built footprints, land classes and LiDAR hillshade; no external map pixels"
   },
   "counts": {
     "buildings": 381,
     "roads": 352,
-    "surface_triangles": 119125,
+    "surface_triangles": 119397,
     "bridges": 16
   }
 }

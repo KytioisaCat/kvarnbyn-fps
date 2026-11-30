@@ -145,6 +145,8 @@ Prioriteringsförslag efter Joels fråga om återstående plan. Fas A/B och kvä
 
 ## Klart
 
+- 2026-11-30: Kvarnbyparken med Kajsa och Pax, grundplan och nivåskillnader, två utplanade parkeringar och bildgranskad gatsten. Levererad i Mac-appen.
+
 - [x] 2026-11-25 — Tre bildbelagda stödmursstråk vid Lilla Götafors/Franckegatan och 16 rättade takformer efter genomgång av spelzonens 381 hus. Fler etage och sammansatta tak återstår, se platsreferensen vid Götaforsliden.
 
 - [x] 2026-11-25 — Tre ortofotoavlästa parkerade bilar kring Götaforsliden, på två gårds-/parkeringsytor. Bildprov och karosskollision verifierade i Godot. Fler platsbelagda småsaker återstår.

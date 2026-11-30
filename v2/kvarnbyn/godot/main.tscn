@@ -1,6 +1,19 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
 
+[ext_resource type="PackedScene" path="res://animals/Kajsa.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://animals/Pax.tscn" id="3"]
+
 [node name="Kvarnbyn" type="Node3D"]
 script = ExtResource("1_world")
+
+[node name="Kajsa" parent="." instance=ExtResource("2")]
+position = Vector3(162.9, 25, 34.45)
+rotation = Vector3(0, 0.20, 0)
+visible = false
+
+[node name="Pax" parent="." instance=ExtResource("3")]
+position = Vector3(164.15, 25, 34.7)
+rotation = Vector3(0, -0.34, 0)
+visible = false

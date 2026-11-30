@@ -1,0 +1,6 @@
+[
+  {"id":"kajsa-pax","camera_xz":[163.62,37.45],"target_xz":[163.53,34.56],"target_above_camera_m":-1.29,"fov_degrees":53},
+  {"id":"park","camera_xz":[170.0,70.2],"target_xz":[163,51.4],"target_above_camera_m":-0.72,"fov_degrees":70},
+  {"id":"torget","camera_xz":[-25,2],"target_xz":[-26,-6],"target_above_camera_m":-1.49,"fov_degrees":70},
+  {"id":"royens","camera_xz":[181.9,37.8],"target_xz":[180.1,41.5],"target_above_camera_m":-1.03,"fov_degrees":68}
+]

@@ -1,0 +1,283 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/park_animal.gd" id="1"]
+
+[sub_resource type="SphereMesh" id="Fur"]
+radial_segments = 18
+rings = 10
+
+[sub_resource type="CylinderMesh" id="Ear"]
+top_radius = 0.0
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 3
+
+[sub_resource type="StandardMaterial3D" id="Mf4eade"]
+albedo_color = Color(0.904661, 0.822786, 0.730461, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="M985332"]
+albedo_color = Color(0.313989, 0.0865005, 0.031896, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="M914728"]
+albedo_color = Color(0.283149, 0.06301, 0.021219, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mae6037"]
+albedo_color = Color(0.423268, 0.116971, 0.0382044, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="M362722"]
+albedo_color = Color(0.0368895, 0.0202886, 0.0159963, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="M201d1c"]
+albedo_color = Color(0.0144438, 0.0122865, 0.0116122, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mfff6e9"]
+albedo_color = Color(1, 0.921582, 0.814847, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="M302725"]
+albedo_color = Color(0.0295568, 0.0202886, 0.0185002, 1)
+roughness = 0.88
+
+[node name="Pax" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.255, -0.03)
+scale = Vector3(0.245, 0.25, 0.49)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="Chest" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.28, 0.09)
+scale = Vector3(0.23, 0.3, 0.25)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="LegL0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.085, 0.101, 0.101)
+scale = Vector3(0.084, 0.19, 0.094)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="PawL0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.085, 0.033, 0.118)
+scale = Vector3(0.092, 0.067, 0.108)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="LegL1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.085, 0.101, -0.148)
+scale = Vector3(0.084, 0.19, 0.094)
+mesh = SubResource("Fur")
+material_override = SubResource("M985332")
+
+[node name="PawL1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.085, 0.033, -0.131)
+scale = Vector3(0.092, 0.067, 0.108)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="ChestnutFlankL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.077, 0.28, -0.11)
+scale = Vector3(0.104, 0.2, 0.23)
+mesh = SubResource("Fur")
+material_override = SubResource("M985332")
+
+[node name="LegR0" type="MeshInstance3D" parent="."]
+position = Vector3(0.085, 0.101, 0.101)
+scale = Vector3(0.084, 0.19, 0.094)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="PawR0" type="MeshInstance3D" parent="."]
+position = Vector3(0.085, 0.033, 0.118)
+scale = Vector3(0.092, 0.067, 0.108)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="LegR1" type="MeshInstance3D" parent="."]
+position = Vector3(0.085, 0.101, -0.148)
+scale = Vector3(0.084, 0.19, 0.094)
+mesh = SubResource("Fur")
+material_override = SubResource("M985332")
+
+[node name="PawR1" type="MeshInstance3D" parent="."]
+position = Vector3(0.085, 0.033, -0.131)
+scale = Vector3(0.092, 0.067, 0.108)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="ChestnutFlankR" type="MeshInstance3D" parent="."]
+position = Vector3(0.077, 0.28, -0.11)
+scale = Vector3(0.104, 0.2, 0.23)
+mesh = SubResource("Fur")
+material_override = SubResource("M985332")
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0, 0.365, 0.17)
+
+[node name="Skull" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, 0.012, 0.017)
+scale = Vector3(0.221, 0.204, 0.2)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="MaskL" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.056, 0.035, 0.068)
+scale = Vector3(0.104, 0.148, 0.075)
+mesh = SubResource("Fur")
+material_override = SubResource("M985332")
+
+[node name="DropEarL" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.11, -0.028, -0.002)
+rotation = Vector3(-0.15708, 0, -0.139626)
+scale = Vector3(0.097, 0.233, 0.132)
+mesh = SubResource("Fur")
+material_override = SubResource("M914728")
+
+[node name="FeatherL0" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.127, -0.063, -0.036)
+rotation = Vector3(-0.174533, 0, -0.139626)
+scale = Vector3(0.058, 0.148, 0.045)
+mesh = SubResource("Fur")
+material_override = SubResource("Mae6037")
+
+[node name="FeatherL1" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.133, -0.071, -0.003)
+rotation = Vector3(-0.174533, 0, -0.139626)
+scale = Vector3(0.058, 0.148, 0.045)
+mesh = SubResource("Fur")
+material_override = SubResource("Mae6037")
+
+[node name="FeatherL2" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.127, -0.079, 0.03)
+rotation = Vector3(-0.174533, 0, -0.139626)
+scale = Vector3(0.058, 0.148, 0.045)
+mesh = SubResource("Fur")
+material_override = SubResource("Mae6037")
+
+[node name="EyeL" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.055, 0.028, 0.103)
+scale = Vector3(0.049, 0.048, 0.026)
+mesh = SubResource("Fur")
+material_override = SubResource("M362722")
+
+[node name="PupilL" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.055, 0.028, 0.116)
+scale = Vector3(0.032, 0.035, 0.012)
+mesh = SubResource("Fur")
+material_override = SubResource("M201d1c")
+
+[node name="GlintL" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.06, 0.035, 0.123)
+scale = Vector3(0.007, 0.007, 0.005)
+mesh = SubResource("Fur")
+material_override = SubResource("Mfff6e9")
+
+[node name="MuzzleL" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.022, -0.012, 0.107)
+scale = Vector3(0.077, 0.071, 0.082)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="MaskR" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.056, 0.035, 0.068)
+scale = Vector3(0.104, 0.148, 0.075)
+mesh = SubResource("Fur")
+material_override = SubResource("M985332")
+
+[node name="DropEarR" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.11, -0.028, -0.002)
+rotation = Vector3(-0.15708, 0, 0.139626)
+scale = Vector3(0.097, 0.233, 0.132)
+mesh = SubResource("Fur")
+material_override = SubResource("M914728")
+
+[node name="FeatherR0" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.127, -0.063, -0.036)
+rotation = Vector3(-0.174533, 0, 0.139626)
+scale = Vector3(0.058, 0.148, 0.045)
+mesh = SubResource("Fur")
+material_override = SubResource("Mae6037")
+
+[node name="FeatherR1" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.133, -0.071, -0.003)
+rotation = Vector3(-0.174533, 0, 0.139626)
+scale = Vector3(0.058, 0.148, 0.045)
+mesh = SubResource("Fur")
+material_override = SubResource("Mae6037")
+
+[node name="FeatherR2" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.127, -0.079, 0.03)
+rotation = Vector3(-0.174533, 0, 0.139626)
+scale = Vector3(0.058, 0.148, 0.045)
+mesh = SubResource("Fur")
+material_override = SubResource("Mae6037")
+
+[node name="EyeR" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.055, 0.028, 0.103)
+scale = Vector3(0.049, 0.048, 0.026)
+mesh = SubResource("Fur")
+material_override = SubResource("M362722")
+
+[node name="PupilR" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.055, 0.028, 0.116)
+scale = Vector3(0.032, 0.035, 0.012)
+mesh = SubResource("Fur")
+material_override = SubResource("M201d1c")
+
+[node name="GlintR" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.05, 0.035, 0.123)
+scale = Vector3(0.007, 0.007, 0.005)
+mesh = SubResource("Fur")
+material_override = SubResource("Mfff6e9")
+
+[node name="MuzzleR" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.022, -0.012, 0.107)
+scale = Vector3(0.077, 0.071, 0.082)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="Nose" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, -0.001, 0.146)
+scale = Vector3(0.042, 0.029, 0.022)
+mesh = SubResource("Fur")
+material_override = SubResource("M302725")
+
+[node name="Tail" type="Node3D" parent="."]
+position = Vector3(0, 0.255, -0.235)
+
+[node name="Tuft0" type="MeshInstance3D" parent="Tail"]
+position = Vector3(0, 0.01, -0.047)
+rotation = Vector3(-1.18682, 0, 0)
+scale = Vector3(0.073, 0.12, 0.079)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="Tuft1" type="MeshInstance3D" parent="Tail"]
+position = Vector3(0, 0.04, -0.112)
+rotation = Vector3(-0.977384, 0, 0)
+scale = Vector3(0.073, 0.12, 0.079)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="Tuft2" type="MeshInstance3D" parent="Tail"]
+position = Vector3(0, 0.078, -0.164)
+rotation = Vector3(-0.750492, 0, 0)
+scale = Vector3(0.073, 0.12, 0.079)
+mesh = SubResource("Fur")
+material_override = SubResource("Mf4eade")
+
+[node name="Namn" type="Label3D" parent="."]
+position = Vector3(0, 0.65, 0)
+text = "Pax"
+billboard = 1
+font_size = 32
+pixel_size = 0.0022
+visibility_range_end = 5.0

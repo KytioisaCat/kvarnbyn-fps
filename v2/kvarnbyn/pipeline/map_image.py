@@ -103,6 +103,7 @@ def generate(city_path, site_path, output, width=2400):
         dict(id='torget',name='Gamla torget',position=[-8.,0.],label_offset=[-85.,-13.]),
         dict(id='roten',name='Roten M',position=[100.,110.],label_offset=[12.,19.]),
         dict(id='royens',name='Royens trappor',position=[175.,-1.],label_offset=[12.,20.]),
+        dict(id='kvarnbyparken',name='Kvarnbyparken · Kajsa och Pax',position=[163.5,34.6],label_offset=[-188.,22.]),
         dict(id='spawn',name='Görjelycksgatan',position=[340.,153.],label_offset=[-135.,-15.]),
     ])
     output.mkdir(parents=True,exist_ok=True)

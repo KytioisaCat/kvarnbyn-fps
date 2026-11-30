@@ -37,14 +37,14 @@
     "visible_intrusions": [],
     "collision_intrusions": [],
     "exported_road_triangles": {
-      "visible": 88458,
-      "collision": 88458
+      "visible": 88562,
+      "collision": 88562
     },
     "all_walk_collision_intrusions": [],
     "all_walk_floor_intrusions": [],
-    "glb_sha256": "f58c212b5b440a5841b2e90d06d0e22c81edf2f9e2e8c2b3e687e07bbd6a799a"
+    "glb_sha256": "8c41b0e14d9831f200b3ef93f5fdcff90147a637370420cf0cb077c4e2c6b443"
   },
   "buildings_checked": 381,
   "roads_checked": 352,
-  "site_triangles_checked": 88458
+  "site_triangles_checked": 88562
 }

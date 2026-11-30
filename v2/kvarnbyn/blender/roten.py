@@ -11,24 +11,6 @@ from modelkit import Frame, color, window, text
 from blender_materials import solid_material
 
 
-def sett_segments(city):
-    """OSM sett tags verified around M29; material only, existing geometry wins."""
-    reviewed = {'w330280688', 'w92332123', 'w461711525', 'w236136748'}
-    return [(a, b, r['width_m']/2) for r in city['roads']
-            if r['id'] in reviewed and r.get('surface') == 'sett'
-            for a,b in zip(r['line_xz'],r['line_xz'][1:])]
-
-
-def is_sett(triangle, segments):
-    x=sum(p[0] for p in triangle)/3; z=sum(p[2] for p in triangle)/3
-    if not (75 <= x <= 125 and 80 <= z <= 135): return False
-    for a,b,radius in segments:
-        dx,dz=b[0]-a[0],b[1]-a[1]
-        t=max(0,min(1,((x-a[0])*dx+(z-a[1])*dz)/max(1e-8,dx*dx+dz*dz)))
-        if math.hypot(x-a[0]-t*dx,z-a[1]-t*dz) <= radius+.02:return True
-    return False
-
-
 def build_house(K, M, ground, b, spec):
     axis = spec['axis_xz']; length = math.hypot(*axis)
     fr = Frame(spec['origin_xz'], [a / length for a in axis])

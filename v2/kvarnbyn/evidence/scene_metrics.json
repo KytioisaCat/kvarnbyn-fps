@@ -1,11 +1,11 @@
 {
- "objects": 10455,
- "meshes": 5481,
- "materials": 203,
- "triangles_excl_trees": 2247177,
- "trees": 1561,
+ "objects": 10489,
+ "meshes": 5512,
+ "materials": 205,
+ "triangles_excl_trees": 2249011,
+ "trees": 1562,
  "authored_trees": 10,
  "shrubs": 83,
- "raw_glb_mb": 245.5,
- "seconds": 39.2
+ "raw_glb_mb": 249.4,
+ "seconds": 43.1
 }

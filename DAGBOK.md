@@ -33,6 +33,14 @@ tills tokens tar slut mitt i ett pass. Den här filen är hur ni lämnar över t
 
 ---
 
+## 2026-11-30 — Codex — Kvarnbyparken och gatubeläggningarna
+
+**Klart:** Kajsa och Pax vid kvarnstenen, kartmarkör, gungdjur, parkkrona, etage vid lekytan, planare mark vid Kvarnbygården och två parkeringar. Gatsten på Royens gata och båglagd smågatsten vid Gamla torget. Bildkällor och tolkningar i reference/kvarnbyparken och reference/gatsten.
+**Prov:** båda djuren har markkontakt och rör sig i exporterade spelet. Mac-appen klarade 31 gatuprov, 76 takprov, 13 entréprov och kartprovet. Fyra spelbilder i evidence/kvarnbyparken/november. Signerad app och kontrollerat zip-arkiv i desktop. Föregående version i v2/.tools/kvarnbyn-park-20261130/previous.
+**Kvar:** parkens utformning efter 2026 års ombyggnad och eventuell rund naturkullersten behöver nyare platsbilder.
+
+---
+
 ## 2026-11-25 — Codex — etagemurar och takformer
 
 **Status:** klart delpass. Två stenstödda nivåer vid Lilla Götafors, en stenstödd slänt vid Franckegatan. Husutsnitt för 381 spelzonshus genomgångna i ortofoto; 16 synliga huvudtak ändrade. Lilla Götafors har tegel i fasad och sadeltak. Källor och osäkerheter i `v2/kvarnbyn/reference/gotafors/README.md`.

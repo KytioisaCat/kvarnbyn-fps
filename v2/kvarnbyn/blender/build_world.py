@@ -16,6 +16,7 @@ from blender_materials import pbr_material, solid_material
 from blender_vegetation import place_tree, load_library
 from blender_finish import apply_finish
 import houses, heroes, roten, stairkit, stalleliden_houses, north_bank_details
+import park_details
 import terrain_details
 import roof_collisions, gotafors_details, parked_cars
 
@@ -174,6 +175,9 @@ for k in range(CZ - 1):
 log('terräng kuliss klar')
 
 terrain_details.build_terraces(K, M, ground, json.loads((HERE/'reference/gotafors/terraces.json').read_text()))
+park_reference = json.loads((HERE/'reference/kvarnbyparken/park.json').read_text())
+terrain_details.build_terraces(K, M, ground, park_reference['terraces'])
+park_details.millstone(K, M, ground, SITE['park_millstone_xz'])
 wall_profiles = terrain_details.build_walls(K, M, ground, CITY)
 log(f'kartlagda låga stenmurar: {len(wall_profiles)} segment')
 
@@ -192,13 +196,14 @@ for key, kind in SITE.get('north_bank_mesh_kinds', {}).items():
 MAT['street_setts'] = M['paving']
 MAT['street_edges'] = M['paving']
 MAT['street_gravel_edges'] = M['trail']
-reviewed_setts = roten.sett_segments(CITY)
+forecourt = next(area['polygon_xz'] for area in CITY['authored_ground']['pavement_polygons']
+                 if area['id'] == 'torget_connected_forecourt')
+fan_setts = park_details.square_material(HERE/'reference/gatsten')
 for kind, tiles in SITE['meshes'].items():
-    mat = MAT[kind]; tm = mat.get('tile_size_m', 3)
     for t, tris in tiles.items():
         for tri in tris:
-            selected = M['paving'] if kind in ('asphalt', 'walkway', 'trail') and roten.is_sett(tri, reviewed_setts) else mat
-            tm = selected.get('tile_size_m', 3)
+            mat = fan_setts if kind == 'paving' and park_details.within_outline(tri,forecourt) else MAT[kind]
+            tm = mat.get('tile_size_m',3)
             pts = [(x, -z, y) for x, y, z in tri]
             if ((pts[1][0] - pts[0][0]) * (pts[2][1] - pts[0][1]) - (pts[1][1] - pts[0][1]) * (pts[2][0] - pts[0][0])) < 0: pts.reverse()
             is_north = kind.startswith('northbank_')
@@ -209,7 +214,7 @@ for kind, tiles in SITE['meshes'].items():
             col_name = 'COL_Roten_ground_' + kind + t if is_m29 else 'COL_Stalleliden_ground_' + kind + t if is_stalliden else 'COL_' + kind + t
             if is_north: col_name = 'COL_Northbank_ground_' + kind + t
             if kind not in SITE.get('roten_collision_only', []) + SITE.get('stalliden_collision_only', []) + SITE.get('north_bank_collision_only', []):
-                K.face(render_name, selected, pts, [(p[0] / tm, p[1] / tm) for p in pts])
+                K.face(render_name, mat, pts, [(p[0] / tm, p[1] / tm) for p in pts])
             if kind != 'water': K.face(col_name, M['collision'], pts)
 for x1, y1, z1, x2, y2, z2 in SITE['kerbs']:
     L = math.hypot(x2 - x1, z2 - z1)
@@ -383,6 +388,8 @@ def paved_eye(x, z):
     return [round(x, 2), round((owned_floor if owned_floor is not None else floor) + 1.7, 3), round(z, 2)]
 
 
+rider_x, rider_z = park_reference['rider_xz']
+park_details.spring_horse(K,M,rider_x,rider_z,paved_eye(rider_x,rider_z)[1]-1.7)
 gotafors = gotafors_details.build(K,M,CITY,json.loads((HERE/'reference/gotafors/entrance.json').read_text()),lambda x,z:paved_eye(x,z)[1]-1.7)
 parking = json.loads((HERE/'reference/gotafors/parked-cars.json').read_text())
 parked_cars.build(K, M['collision'], parking['cars'], lambda x,z: paved_eye(x,z)[1]-1.7)
