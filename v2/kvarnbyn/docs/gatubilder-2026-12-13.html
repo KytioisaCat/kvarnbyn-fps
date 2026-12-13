@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varför känns gatan tom? — Försvara Kvarnbyn</title>
+<style>
+:root{--ink:#123b3b;--blue:#1647ac;--damp:#e2eeed;--gold:#ffce54;--sub:#466363;--fog:#f5f8f8;--head:"Avenir Next","Trebuchet MS",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fog);color:var(--ink);font:19px/1.53 Charter,"Iowan Old Style",Georgia,serif}
+main,header,footer{margin:auto;width:min(1140px,91%)}
+header,footer,nav,h1,h2,h3,button,.lead,.small,summary,.legend,th,.mark{font-family:var(--head)}
+header,nav,footer,.switch{display:flex;align-items:center;gap:1.45em;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:15px;padding:1.3em 0;gap:12px}
+header{border-bottom:1px solid #9db8b5}
+header b{font-size:17px}
+nav a,.switch button{color:inherit;text-decoration:none;font-weight:600}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover,.switch button:hover{color:#102f81;text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b35115;outline-offset:3px}
+h1,h2,h3{letter-spacing:-.036em;line-height:1.11;text-wrap:balance}
+h1{font-size:clamp(39px,5.6vw,74px);margin:.58em 0 .22em;letter-spacing:-.054em}
+h2{font-size:clamp(29px,3.3vw,42px);margin:0 0 .5em}
+h3{font-size:23px;margin:.2em 0 .45em}
+p{margin:.5em 0 1em;text-wrap:pretty}
+.lead{font-size:clamp(18px,1.67vw,22px);max-width:84ch;line-height:1.43;margin-bottom:1.3em}
+.small,summary,.legend{font-size:15px;line-height:1.48;color:var(--sub)}
+button,summary{cursor:pointer}
+.switch{gap:0 1.6em;font-size:16px}
+.switch[hidden]{display:none}
+code{font-size:.87em;overflow-wrap:anywhere}
+.switch button{font-size:inherit;padding:.45em 0;border:0;border-bottom:4px solid transparent;background:none}
+.switch button[aria-pressed=true]{border-bottom-color:var(--blue);color:var(--blue)}
+.view{display:grid;grid-template-columns:1.85fr 1fr;background:var(--ink);color:white;align-items:center}
+.view[hidden]{display:none}
+figure{margin:0}
+.photo{position:relative}
+img{display:block;width:100%;height:auto}
+.pin,.mark{background:var(--gold);color:var(--ink);border-radius:100%;width:1.7em;height:1.7em;line-height:1.7em;font-weight:700;font-size:15px;display:inline-block;text-align:center}
+.pin{font-family:var(--head);position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #123b3b,0 1px 5px #0006}
+figcaption{padding:1.4em clamp(18px,2.4vw,36px);font-size:17px}
+figcaption p{display:grid;grid-template-columns:auto 1fr;gap:.7em;margin:1.05em 0;line-height:1.42}
+figcaption p:last-child{margin-bottom:0}
+figcaption a{color:inherit}
+figcaption h3{margin:0 0 .4em}
+section{margin:4.5rem 0;scroll-margin-top:2rem}
+.grid,.story{display:grid;grid-template-columns:1fr 1.8fr;gap:5%;align-items:start}
+.grid{grid-template-columns:1.05fr 1fr;align-items:center}
+.plan{max-width:440px;margin:auto;display:block;width:100%}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:.25em 1em}
+.legend i{display:inline-block;width:.8em;height:.8em;margin-right:.32em}
+details{margin:.8em 0}
+summary{font-weight:600;color:var(--blue);padding:.32em 0}
+.story{padding:1.5em 0;border-top:1px solid #b3c9c7}
+.story p:last-child,.story .small{margin-bottom:0}
+.story>div>p:first-child{margin-top:0}
+.story h3 a{color:inherit}
+.story .small a{margin-right:1em;display:inline-block}
+.source{max-width:72ch;margin-bottom:1.6em}
+.method{background:var(--damp);padding:clamp(1.3rem,4vw,3rem);margin-bottom:0}
+.method h3{margin-top:1.3em}
+.method p{max-width:73ch}
+.method .small{max-width:95ch}
+footer{padding:2em 0 3em}
+@media(max-width:850px){
+.view,.grid,.story{grid-template-columns:1fr;gap:0}
+header,nav,.switch{gap:.4em 1em}
+body{font-size:18px}
+.story>div>p:first-child{margin-top:.8em}
+section{margin:3em 0}
+.grid>div:last-child{margin-top:1.6em}
+figcaption{padding:1.2em}
+.pin{font-size:12px}
+}
+@media(max-width:430px){nav,.switch{font-size:14px}header b{width:100%}h1{max-width:14ch}.switch{display:grid;grid-template-columns:repeat(2,1fr)}.switch button{text-align:left}header time{display:none}}
+@media print{
+header nav,.switch,footer a{display:none}
+body{font-size:12pt;background:white}
+.view[hidden],.view{display:grid;grid-template-columns:1.4fr 1fr;background:white;color:var(--ink);margin:15px 0}
+.story,figure,.grid{break-inside:avoid}
+figcaption{font-size:11pt}
+section{margin:2em 0}
+}
+</style>
+</head>
+<body>
+<header id="start"><b>Försvara Kvarnbyn</b>
+<nav aria-label="Innehåll"><a href="#kartan">Startkvarteret</a><a href="#prov">Spelprov</a><a href="#bygge">Byggmetoder</a><a href="#motor">Motorval</a></nav>
+<time datetime="2026-12-13">13 december 2026</time></header>
+<main>
+<h1>Varför känns gatan tom?</h1>
+<p class="lead">Kvarnbyns största visuella problem syns mellan gatan och husväggen. Jag provade fyra spelvärldar, läste utvecklarnas inlägg och följde detaljerna i våra egna bilder tillbaka till koden.</p>
+<div class="switch" hidden aria-label="Välj gatubild" role="group"></div>
+<figure class="view" id="vy0" data-place="Åldermansgatan">
+<div class="photo"><img alt="Trähus längs asfalterad gata med ljust band mot gräsmattan" src="../evidence/gorjelyck/garden-levels/ald-yellow.jpg">
+<span aria-hidden="true" class="pin" style="left:57%;top:48%">A</span>
+<span aria-hidden="true" class="pin" style="left:31%;top:67%">B</span>
+<span aria-hidden="true" class="pin" style="left:58%;top:80%">C</span>
+</div>
+<figcaption><h3><a href="../evidence/gorjelyck/garden-levels/ald-yellow.jpg">Det gula huset och vägkanten</a></h3>
+<p><span class="mark">A</span><span><b>Fönstret</b> · Det tredelade gavelfönstret är ett lokalt kännetecken. Glaset ser lika mörkt ut som på grannhusen.</span></p>
+<p><span class="mark">B</span><span><b>Tomten</b> · Ett träd står i gräs. Nästan ingenting i knä- eller midjehöjd berättar var en trädgård tar slut och nästa börjar.</span></p>
+<p><span class="mark">C</span><span><b>Vägkanten</b> · Den ljusa remsan ska föreställa grus. I byggkoden får den samma grundtextur som asfalt. Sprickan i körbanan upprepas längs gatan.</span></p>
+</figcaption></figure>
+<figure class="view" id="vy1" data-place="Görjelycksgatan">
+<div class="photo"><img alt="En terrasserad gräsmatta vid ett hus, ett träd i förgrunden" src="../evidence/gorjelyck/house-ground/gorjelyck-nedre.jpg">
+<span aria-hidden="true" class="pin" style="left:59%;top:44%">A</span>
+<span aria-hidden="true" class="pin" style="left:45%;top:74%">B</span>
+<span aria-hidden="true" class="pin" style="left:78%;top:87%">C</span>
+</div>
+<figcaption><h3><a href="../evidence/gorjelyck/house-ground/gorjelyck-nedre.jpg">Efter markarbetet</a></h3>
+<p><span class="mark">A</span><span><b>Fasaden</b> · Fönstren har karmar och spröjs. Den jämna rytmen och likadana rutorna gör ändå att huset ser obebott ut.</span></p>
+<p><span class="mark">B</span><span><b>Stenkanten</b> · Höjdsteget går att läsa. Gräset slutar exakt vid stenen längs hela kanten. Här skulle ett fåtal ojämna tuvor ändra siluetten.</span></p>
+<p><span class="mark">C</span><span><b>Stammen</b> · Barken har struktur, medan marken går nästan oförändrad ända in mot rötterna. Det är mötet mellan materialen som syns.</span></p>
+</figcaption></figure>
+<figure class="view" id="vy2" data-place="Lilla Götafors">
+<div class="photo"><img alt="Brant backe med stödmur, stensättning och hus i skarpt motljus" src="../evidence/terrasser/november/lilla.jpg">
+<span aria-hidden="true" class="pin" style="left:28%;top:38%">A</span>
+<span aria-hidden="true" class="pin" style="left:45%;top:71%">B</span>
+<span aria-hidden="true" class="pin" style="left:89%;top:82%">C</span>
+</div>
+<figcaption><h3><a href="../evidence/terrasser/november/lilla.jpg">I skuggan vid Lilla Götafors</a></h3>
+<p><span class="mark">A</span><span><b>Ljus</b> · Fönster och tegel flyter ihop i skuggan. Här kan upplättning och justerad exponering faktiskt göra skillnad.</span></p>
+<p><span class="mark">B</span><span><b>Stensättning</b> · Beläggningen slutar tvärt i gräset. Den spetsiga övergången behöver granskas från sidan innan man avgör om formen eller materialet är felet.</span></p>
+<p><span class="mark">C</span><span><b>Sockeln</b> · Tegelväggen möter grönt i ett tvärt snitt. Detaljer vid foten skulle ge skala även när spelaren tittar ned.</span></p>
+</figcaption></figure>
+<figure class="view" id="vy3" data-place="Gamla torget">
+<div class="photo"><img alt="Gatsten, figurer, plantering och hus på Gamla torget" src="../evidence/kvarnbyparken/november/torget.jpg">
+<span aria-hidden="true" class="pin" style="left:25%;top:81%">A</span>
+<span aria-hidden="true" class="pin" style="left:61%;top:50%">B</span>
+<span aria-hidden="true" class="pin" style="left:77%;top:33%">C</span>
+</div>
+<figcaption><h3><a href="../evidence/kvarnbyparken/november/torget.jpg">Två olika detaljnivåer</a></h3>
+<p><span class="mark">A</span><span><b>Gatstenen</b> · Bågmönstret och fogarna berättar hur torget är lagt. Här gör en specifik yta redan stor skillnad.</span></p>
+<p><span class="mark">B</span><span><b>Planteringen</b> · På samma bild ser jorden mycket slät ut. Den bygger på en mörktonad grästextur och kantstenen på en enda kulör.</span></p>
+<p><span class="mark">C</span><span><b>Fönstren</b> · Foder och bleck kastar skuggor. En detaljerad närmiljö gör samtidigt att likadana, mörka fönster på rad sticker ut.</span></p>
+</figcaption></figure>
+<p class="small">Spelbilder från 25 och 30 november 2026. Klicka på bildens rubrik för originalet. Bokstäverna visar mina iakttagelser och förslag. Bilderna kommer från olika delbyggen.</p>
+<section class="grid" id="kartan">
+<div>
+<h2>De första hundra metrarna</h2>
+<p>Jag räknade byggnader med mittpunkten högst 100 meter från start. Av 28 har fyra fasaduppgifter från gatubilder. De andra 24 har fältet <code>source.facade</code> satt till <code>assumed</code>. I samma cirkel finns <strong>80 träd och noll buskar</strong> i placeringslistorna. Närmaste registrerade buske står cirka 241 meter bort.</p>
+<p>Det förklarar varför fler träd inte skulle räcka. När spelaren ser ut över en tomt går blicken under kronorna, genom det tomma utrymmet, rakt in i nästa fasad.</p>
+<p>Hela spelområdet är 900 × 700 meter. 361 av 381 byggnader har markeringen <code>assumed</code> för fasaden. 373 använder den gemensamma husbyggaren, några med egna detaljer. Åtta byggs i separata funktioner för utvalda hus. En antagen fasad kan råka stämma, och ett granskat hus kan fortfarande se förenklat ut.</p>
+<details><summary>Så räknade jag i projektet</summary>
+<p class="small">Underlaget är version <code>9d92214</code>. Jag jämförde <a href="../godot/assets/game.json">startpositionen</a> (x 339,99 och z 153,19) med <a href="../data/city.json">byggnadernas mittpunkter</a> och x/z-positionerna i den lokala byggfilen <code>data/site.json</code>. Måttet är avstånd fågelvägen i horisontalplanet. Kartan visar bara hus med centrum innanför cirkeln. Gatorna visas schematiskt med mittlinje och bredd. Vegetationstalet avser listorna <code>trees</code>, <code>authored_trees</code> och <code>shrubs</code>. Jag har inte räknat enskilda blad eller annan eventuell dekor. Se även <a href="../evidence/scene_metrics.json">scensiffrorna</a> och <a href="../reference/gorjelyck/README.md">platsgranskningen</a>.</p></details>
+</div>
+<div>
+<svg class="plan" viewBox="-106 -106 212 212" role="img" aria-label="100 meter runt startpunkten. Fyra av de 28 byggnaderna har fasaduppgifter från gatubilder.">
+<defs><clipPath id="omrade"><circle r="100"/></clipPath></defs><circle r="100" fill="#e1ecea"/><g clip-path="url(#omrade)">
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="7" points="39.3,-121.8 40.7,-107.1 43.6,-92.6 50.7,-79.7 59,-73.5 67.4,-70.9 76,-71.6 85,-76 90.6,-80.1 96.3,-84.3"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="5.5" points="58.1,143.3 60.7,141.5 62.2,136.3 66.9,113.1 69.6,99.7 70.3,93.4 70.9,86.6 71.3,55.8 70.4,51.9"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="5.5" points="-122.1,81.2 -119.5,81.3 -116.7,82.1 -88,93.6 -23.9,117.3 -18.5,119.3 32.2,137.5 53.9,144.7 58.1,143.3"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="1.8" points="63.1,42.5 66.4,37.7 84.7,9.3 86.8,3.4 87,-1.7 85.3,-5.6 82.1,-5.8 79.9,-4.2 76.4,-5.8 74.7,-12.5 72.8,-18.4 74.9,-27.7 88.5,-34.6 103.4,-66"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="1.8" points="251.1,13.9 247.2,17.5 237.5,20.5 237.5,33.8 237.7,42.5 246.1,54.2 247,61.2 240.6,64.5 236.2,70.8 235.5,79.5 246.4,95.8 256.6,112.8 265.8,129.7 282.5,153.4 293,167 304.3,176.4 310.1,195.9 311.8,215.3 316.7,232.1 309.3,244.9 301.3,250.2 289.1,239.1 276.8,229.6 255.9,216.8 235.9,200.5 225.2,181 204.3,158.4 199.3,137.1 185.9,117.1 165.4,94.1 148.5,83.4 140.9,73.7 130.1,73.7 116.3,61.4 105.1,53.2 94.7,49.7 79.5,55.3 71.3,55.8"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="1.8" points="235.9,200.5 226.7,202 217,203 204.3,206.1 194,202 178.7,186.1 166.4,169.3 154.2,151.4 140.4,133.5 134.7,117.1 127.6,102.8 113.3,86.5 100,72.1 79.5,55.3"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="1.8" points="12.6,-181.2 17.4,-177.9 27.4,-168.6 44.5,-151.5 47.9,-148.1 52.7,-141.3 64.9,-119.4 71.6,-106.3 75.9,-95.4 78.5,-87.7 80.5,-83.1 85,-76 88.9,-69.5 91.5,-65.5 95.8,-66.5 100.2,-66.9 103.4,-66"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="3.5" points="-88,93.6 -86.3,90.2 -79,67.7"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="5" points="2.7,-24.6 -11.8,-43.9 -25.9,-64 -40.2,-84.1 -48.2,-94.9 -51.2,-98.8 -71.1,-127.3 -75.8,-132.9 -82.7,-141.2 -85.1,-144.7 -90,-153.1 -97.9,-168.9"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="5" points="-16.3,-9.4 -37.2,-28.1 -80,-69 -114.5,-102.2 -146.4,-131.9"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="5" points="5.9,4 1.8,10.9 -3.8,16.5 -13,18 -23.9,18.5 -34.2,19.1 -39,18.3 -41.6,16.2 -42.9,14.5 -43.3,12.5 -42.9,9.4 -40.5,6.1 -37,3.2 -26.4,-2.9 -21.7,-5.2 -16.3,-9.4"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2" points="29.1,106.2 45.2,111.1 55.9,115.4"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2" points="-19.1,91.8 -13.8,92.7 -6.7,92.6 8.6,97.6 29.1,106.2 28.3,109.5 22.9,127.4"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2" points="-79,67.7 -75.3,65.8 -68.3,68.3 -63.7,70.3 -41.9,77.1 -37.6,78.5 -34.5,79.9 -19.1,91.8 -19.6,94.4 -24.8,108.8"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="1.8" points="91.5,-65.5 87.8,-64.2 82.5,-63.3 74,-62.6 68.5,-62.8 64.2,-63.5 59.9,-65 55.9,-66.9 49.3,-71.1 44.2,-76.1 40.4,-82.7 36.4,-90 34.2,-101 33.7,-116.4 33.6,-121.4"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2" points="78.5,-87.7 88.4,-94.4 93.5,-97.3 83.4,-113.1 83.6,-114.5"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="1.8" points="26.3,-32.4 29.4,-33.4 49.1,-20.2 67.5,-18.9 72.8,-18.4"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="3.5" points="-48.2,-94.9 -24.2,-114.1 -9.9,-117.6"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="3.5" points="-42.9,14.5 -49.3,14.3 -55.4,12.5 -60.1,9.5 -76.7,-9.5"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="3.5" points="-23.9,117.3 -24.4,118.7 -34.3,145.9"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="5" points="70.4,51.9 66.8,46.2 63.1,42.5 49.1,34 5.9,4 0,-0 -16.3,-9.4"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="3.5" points="0,-0 2.3,-4.1 4.9,-13.4 5.2,-18.9 4.4,-21.4 2.7,-24.6"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="3.5" points="5.2,-18.9 8.1,-19.8 26.3,-32.4"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="3.5" points="70.3,93.4 77.9,95.2 86.6,98.2 94.5,104.9 103.9,117.5"/>
+<polyline fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2" points="-24.8,108.8 22.9,127.4"/>
+<g fill="#579778">
+<circle cx="-3.7" cy="-88.6" r="1.25"/>
+<circle cx="13.8" cy="-92.5" r="1.25"/>
+<circle cx="33.2" cy="-89.2" r="1.25"/>
+<circle cx="-4.4" cy="-82" r="1.25"/>
+<circle cx="30.4" cy="-84" r="1.25"/>
+<circle cx="37.9" cy="-80.9" r="1.25"/>
+<circle cx="8.7" cy="-74.6" r="1.25"/>
+<circle cx="18.9" cy="-75" r="1.25"/>
+<circle cx="29.5" cy="-71.5" r="1.25"/>
+<circle cx="-51.2" cy="-63.4" r="1.25"/>
+<circle cx="29.2" cy="-64" r="1.25"/>
+<circle cx="37.1" cy="-64.1" r="1.25"/>
+<circle cx="49.1" cy="-61.6" r="1.25"/>
+<circle cx="73.1" cy="-63.5" r="1.25"/>
+<circle cx="11.3" cy="-56.3" r="1.25"/>
+<circle cx="40.1" cy="-57" r="1.25"/>
+<circle cx="48.5" cy="-56.1" r="1.25"/>
+<circle cx="33.4" cy="-48.9" r="1.25"/>
+<circle cx="39.4" cy="-47.1" r="1.25"/>
+<circle cx="44.5" cy="-49.5" r="1.25"/>
+<circle cx="73.5" cy="-45.2" r="1.25"/>
+<circle cx="81.5" cy="-51.3" r="1.25"/>
+<circle cx="49.1" cy="-42.7" r="1.25"/>
+<circle cx="-90.5" cy="-31.5" r="1.25"/>
+<circle cx="54.7" cy="-34.4" r="1.25"/>
+<circle cx="87.1" cy="-30.9" r="1.25"/>
+<circle cx="-90.9" cy="-22.5" r="1.25"/>
+<circle cx="-80.9" cy="-21.4" r="1.25"/>
+<circle cx="-46.9" cy="-21.2" r="1.25"/>
+<circle cx="-5" cy="-21.2" r="1.25"/>
+<circle cx="36" cy="-19.8" r="1.25"/>
+<circle cx="51.1" cy="-24.8" r="1.25"/>
+<circle cx="66.4" cy="-19.3" r="1.25"/>
+<circle cx="70.1" cy="-22" r="1.25"/>
+<circle cx="79.1" cy="-23.9" r="1.25"/>
+<circle cx="-66" cy="-17" r="1.25"/>
+<circle cx="-0.1" cy="-12.1" r="1.25"/>
+<circle cx="82" cy="-13.1" r="1.25"/>
+<circle cx="93.3" cy="-17" r="1.25"/>
+<circle cx="45.5" cy="-3.3" r="1.25"/>
+<circle cx="75.3" cy="-4.3" r="1.25"/>
+<circle cx="97.6" cy="-8.8" r="1.25"/>
+<circle cx="-97.6" cy="1.9" r="1.25"/>
+<circle cx="-21.8" cy="2.2" r="1.25"/>
+<circle cx="63.1" cy="6.1" r="1.25"/>
+<circle cx="69.8" cy="1.3" r="1.25"/>
+<circle cx="-95" cy="10.7" r="1.25"/>
+<circle cx="61.5" cy="14.6" r="1.25"/>
+<circle cx="78.8" cy="14.2" r="1.25"/>
+<circle cx="99.2" cy="9.2" r="1.25"/>
+<circle cx="-88.1" cy="19.5" r="1.25"/>
+<circle cx="-76.4" cy="20.7" r="1.25"/>
+<circle cx="16.1" cy="23.3" r="1.25"/>
+<circle cx="81.3" cy="20.9" r="1.25"/>
+<circle cx="-77.9" cy="25.4" r="1.25"/>
+<circle cx="-29.7" cy="25.1" r="1.25"/>
+<circle cx="-10.7" cy="30.4" r="1.25"/>
+<circle cx="-57.2" cy="40" r="1.25"/>
+<circle cx="76.2" cy="36.5" r="1.25"/>
+<circle cx="-85.2" cy="43.3" r="1.25"/>
+<circle cx="-81.7" cy="43.6" r="1.25"/>
+<circle cx="-61" cy="48.9" r="1.25"/>
+<circle cx="-51.5" cy="48.3" r="1.25"/>
+<circle cx="-67.8" cy="50.6" r="1.25"/>
+<circle cx="-56.2" cy="53.3" r="1.25"/>
+<circle cx="-14.4" cy="56.1" r="1.25"/>
+<circle cx="-55.5" cy="64.9" r="1.25"/>
+<circle cx="-29.8" cy="65.5" r="1.25"/>
+<circle cx="-13.6" cy="65.6" r="1.25"/>
+<circle cx="-40.2" cy="72" r="1.25"/>
+<circle cx="-23.1" cy="70.1" r="1.25"/>
+<circle cx="17.3" cy="68.9" r="1.25"/>
+<circle cx="22.9" cy="68.6" r="1.25"/>
+<circle cx="63.1" cy="71.5" r="1.25"/>
+<circle cx="8.5" cy="82.8" r="1.25"/>
+<circle cx="11.8" cy="81.1" r="1.25"/>
+<circle cx="38.2" cy="79.7" r="1.25"/>
+<circle cx="56.5" cy="80" r="1.25"/>
+<circle cx="-1.4" cy="87.5" r="1.25"/>
+<circle cx="37.2" cy="88.6" r="1.25"/>
+</g>
+<polygon fill="#1547BA" points="14.7,-7 9.4,0.3 18,6.4 19,5 20.8,6.3 25.9,-0.8 21.6,-3.9 20.8,-2.7"/>
+<polygon fill="#78858c" points="-50.6,16.3 -52,19.6 -44.4,22.9 -42.9,19.6"/>
+<polygon fill="#78858c" points="-63,64.4 -72.3,59.7 -74.5,64 -65.2,68.7"/>
+<polygon fill="#78858c" points="-5,30.7 -8.6,43.4 0.6,46 4.2,33.2"/>
+<polygon fill="#78858c" points="-40.7,34.9 -35.8,23.8 -39.6,22.1 -44.5,33.2"/>
+<polygon fill="#78858c" points="-33.8,-68.9 -42.7,-62.7 -40,-58.8 -39,-59.5 -34.5,-53 -45,-45.8 -38.7,-36.8 -25.2,-46.1 -29.1,-51.7 -24.2,-55.1"/>
+<polygon fill="#78858c" points="-47.1,-12.4 -37.4,-6.3 -31.8,-15.3 -41.4,-21.4"/>
+<polygon fill="#78858c" points="-54.4,8.9 -47.8,2.2 -55.4,-5.2 -62,1.5"/>
+<polygon fill="#78858c" points="-55.4,33.7 -51.9,23.6 -63.2,19.7 -66.7,29.9"/>
+<polygon fill="#78858c" points="-72.9,-55 -81.1,-43.9 -74.9,-39.3 -66.7,-50.3"/>
+<polygon fill="#78858c" points="-72.2,-74.2 -64.6,-64.7 -56.2,-71.4 -63.9,-80.9"/>
+<polygon fill="#78858c" points="-52.7,-87.4 -45.4,-77.9 -40.7,-81.5 -47.9,-91"/>
+<polygon fill="#78858c" points="-40.1,-22.7 -34.6,-17.7 -32.2,-20.3 -37.7,-25.3"/>
+<polygon fill="#78858c" points="-83.9,6.4 -77.6,9.7 -75.5,5.5 -81.8,2.2"/>
+<polygon fill="#78858c" points="-31.7,-84.6 -21.3,-91.1 -27.2,-100.7 -37.6,-94.2"/>
+<polygon fill="#78858c" points="-81.6,-12.6 -91.5,-3.7 -86,2.4 -81.1,-1.9 -81.5,-2.4 -76.5,-6.9"/>
+<polygon fill="#78858c" points="-25,-25.9 -16.2,-17.4 -8.4,-25.5 -17.2,-34"/>
+<polygon fill="#1547BA" points="-20.7,25.5 -23,30.5 -25.7,29.2 -28.3,34.9 -20.3,38.5 -19.5,36.8 -18.5,37.2 -17.2,34.3 -17.8,34 -15.1,28"/>
+<polygon fill="#78858c" points="-16.4,-64.1 -10.3,-56 -3.9,-60.9 -10.1,-69"/>
+<polygon fill="#78858c" points="-1.7,-41 8.6,-48 3.2,-56.1 -7.1,-49.1"/>
+<polygon fill="#78858c" points="84.6,33.6 98.3,41.1 102.7,33.1 89.1,25.6"/>
+<polygon fill="#1547BA" points="31.1,-5 34.1,-0.6 28.9,2.9 30.7,5.6 35.9,2 34.5,-0.1 38.3,-2.7 34.9,-7.7"/>
+<polygon fill="#78858c" points="29.1,44.6 26.2,55.5 38.9,58.9 41.8,48"/>
+<polygon fill="#78858c" points="90.3,25.9 94,27.9 95.5,25.1 91.8,23"/>
+<polygon fill="#78858c" points="51.9,53.8 50,62.3 64,65.4 65.9,57"/>
+<polygon fill="#78858c" points="56.6,11.8 52.7,9.1 51,11.6 54.9,14.3"/>
+<polygon fill="#1547BA" points="40.5,3.7 37.8,7.9 38.4,8.3 36.7,10.9 35.1,9.8 32.2,14.3 34.9,16 33.9,17.6 36.9,19.5 37.9,18 40.8,19.9 43.6,15.6 41.4,14.1 43.1,11.4 46.4,13.5 49.2,9.3"/>
+<polygon fill="#78858c" points="62.2,33.3 67.1,26.4 60.7,21.9 55.8,28.8"/>
+</g><circle r="50" stroke="#234848" stroke-dasharray="1 2" stroke-width=".4" fill="none"/><circle r="100" stroke="#234848" stroke-width=".5" fill="none"/><circle r="3" stroke="#0f3535" fill="#ffce54" stroke-width="1"/><path d="M92 -87v-13l-2 4 2-1 2 1z" fill="#133" stroke="#133" stroke-width=".55"/><text x="92" y="-81" text-anchor="middle" font-size="5">N</text></svg>
+
+<div class="legend"><span><i style="background:#1547ba"></i>Granskad fasad</span><span><i style="background:#78858c"></i>Antagen fasad</span><span><i style="background:#579778;border-radius:50%"></i>Träd</span><span><i style="background:#ffce54;border-radius:50%;border:1px solid"></i>Start</span></div>
+<p class="small" style="text-align:center">Ringarna visar 50 och 100 m. Kartunderlag från projektet och <a href="https://www.openstreetmap.org/copyright">© OpenStreetMaps bidragsgivare</a>.</p>
+</div></section>
+<section id="prov">
+<h2>Fyra världar jag provade</h2><p class="source">Alla fyra öppnades i webbläsaren. Jag undersökte vad som syns utanför startvyn och hur mycket av omgivningen som faktiskt gick att komma nära. Länkarna går till spel, inlägg och tekniskt underlag.</p>
+<article class="story">
+<div><h3><a href="https://noahesbjerg.github.io/grand-teton/">Grand Teton</a></h3><div class="small">Three.js och WebGL 2</div></div>
+<div><p>Jag gick ned mot sjön, vände bort kameran från bergstopparna och tittade ned. Trädgrenarna är ganska enkla. Stigen däremot har en bar mitt med småsten, en ojämn övergång i färg, spridda grässtrån, grupper av blommor och större block ut mot vattnet. Varje sak har sin plats.</p><p>Skaparen uppger ungefär en timme med Astra 6.3 och sedan två följdinstruktioner. I koden finns bland annat särskild ljusbehandling för bergsryggar och moln. Utvecklaren beskriver Jenny Lake som en fri tolkning. Det ger stor frihet att lägga stigen just där utsikten fungerar.</p>
+<p class="small"><a href="https://noahesbjerg.github.io/grand-teton/">Prova vandringen</a> <a href="https://www.reddit.com/r/OpenAI/comments/1yjus9y/i_challenged_gpt63_astra_to_one_shot_a_hiking_game/">Reddit</a> <a href="https://github.com/noahesbjerg/grand-teton">Projekt</a> <a href="https://github.com/noahesbjerg/grand-teton/blob/main/index.html">Källkod</a></p></div>
+</article>
+<article class="story">
+<div><h3><a href="https://playkoharu.online/">Koharu Village</a></h3><div class="small">Stiliserad by i webbläsaren</div></div>
+<div><p>Jag gick till bron och vände mig mot husen. Mellan stigen och fasaden ligger glest gräs, krukor, ett lågt staket, en veranda och takutsprång. Stenarna följer ån. De förenklade blommorna och träden hör ihop med de lika förenklade husen.</p><p>Paarangat kallar det en enda instruktion på X. På Reddit beskriver skaparen hur terräng, ljus, hus och styrning delades upp och hur ljuset justerades genom att titta efter varje ändring. Uppgifterna kan avse olika versioner. Three.js Cases listar spelet, men jag kunde inte verifiera biblioteket i originalkoden.</p>
+<p class="small"><a href="https://playkoharu.online/">Prova byn</a> <a href="https://x.com/paarangatrai/status/2131505196941680846">X</a> <a href="https://x.com/paarangatrai/status/2131597874916184104">Instruktionen</a> <a href="https://www.reddit.com/r/vibecoding/comments/1yixljk/i_vibe_coded_a_3d_japanese_village_that_runs_in/">Arbetssätt på Reddit</a> <a href="https://threejs.cc/en/item/gpt63-koharu-village/">Katalog</a></p></div>
+</article>
+<article class="story">
+<div><h3><a href="https://sudestada.firt.chatgpt.site/">Sudestada</a></h3><div class="small">Buenos Aires från ett tak</div></div>
+<div><p>På första taket rörde jag mig i sidled. De närmaste planteringslådorna och väggen ändrade position tydligt, samtidigt som obelisken, flaggan, regnet och reflexerna i golvet höll ihop utsikten. Det räcker med några mycket specifika kännetecken för att man ska läsa platsen som Buenos Aires.</p><p>Firtman uppger 72 minuter med Astra 6.3 inklusive trailern. Jag verifierade takytan. Hur staden bortom den är byggd, vilken motor som används och hur mycket av gatorna som går att beträda är obekräftat. En sådan vy är en bra referens för hur man ser ut över Kvarnbyn från höjden.</p>
+<p class="small"><a href="https://sudestada.firt.chatgpt.site/">Öppna spelet</a> <a href="https://x.com/maxifirtman/status/2131550554119655506">X</a> <a href="https://vibegamer.io/game/sudestada">Beskrivning</a></p></div>
+</article>
+<article class="story">
+<div><h3><a href="https://worldhood.org/?city=helsinki&amp;start=olympia-terminal">Worldhood</a></h3><div class="small">Helsingfors i Three.js och Vite</div></div>
+<div><p>Vid Olympiaterminalen såg jag först kvarteren uppifrån och sedan gatan från bilen och till fots. Spårvägen, färjan och allén gör platsen specifik. Väl nere på gatan känns gräsytan och mötet mellan träden och marken ändå mycket enkla.</p><p>Utvecklarna använder bland annat Helsingfors stads 3D-modell. Projektets guide beskriver arbetet gata för gata med fönsterrytm, lokala skyltar, trädslag och beläggning. Det här är en relevant jämförelse för själva kartbygget. Jag har inte belägg för att en viss AI-modell gjorde Helsingfors.</p>
+<p class="small"><a href="https://worldhood.org/?city=helsinki&amp;start=olympia-terminal">Öppna Helsingfors</a> <a href="https://github.com/worldhood/worldhood">Projekt</a> <a href="https://github.com/worldhood/worldhood/blob/main/docs/BUILD_YOUR_CITY.md">Arbetsguide</a></p></div>
+</article>
+</section>
+<section id="bygge">
+<h2>Vad skaparna faktiskt byggde</h2><p class="source">Här bygger jämförelsen på utvecklarnas egna inlägg, bilder och dokumentation. Jag har inte kört dessa projekt. De skiljer sig både i hur de skapar miljön och i vad de menar med en färdig värld.</p>
+<article class="story">
+<div><h3><a href="https://www.reddit.com/r/aigamedev/comments/1xw4khq/im_building_an_openworld_game_of_the_real_earth/">Samma problem som vårt</a></h3><div class="small">Två oberoende projekt med kartdata</div></div>
+<div><p>En utvecklare som använder Claude Code, Three.js och WebGPU beskriver hur regionala färger, butiker och fönster ändå ger likartade gator på nära håll. Utvecklaren bakom Mapz bygger ungefär 200 × 200 meter åt gången i Three.js, med gatukanter och föremål från OpenStreetMap. Även där är ett plastigt intryck och kostnaden för bättre skuggor uttalade problem.</p><p>Kartdata kan vara utmärkt på att placera ett hus men sakna svar på hur den boende kommer från gatan till dörren. Där behöver vi en till källa eller en medveten gestaltning.</p>
+<p class="small"><a href="https://www.reddit.com/r/aigamedev/comments/1xw4khq/im_building_an_openworld_game_of_the_real_earth/">Reddit om världskartan</a> <a href="https://www.reddit.com/r/threejs/comments/1xm8o3w/i_built_a_multiplayer_fps_in_threejs_that_turns/">Reddit om Mapz</a></p></div>
+</article>
+<article class="story">
+<div><h3><a href="https://x.com/xikhar/status/2131710174582960467">Shikhars stad</a></h3><div class="small">Astra 6.3, Unreal, Blender och fal</div></div>
+<div><p>Den uppmärksammade förhandsvisningen på X anger tolv timmar. Jag såg en stad med nivåer ovanför gatan, kraftiga skuggor, skyltar, träd och föremål hela vägen ut mot körbanan. Wccftech återger utvecklarens uppgift att figurerna kom från Tripo och övriga modeller från Blender.</p><p>Jag hittade ingen publik spelversion för den här förhandsvisningen. Den visar vad verktygen kan ge i en vald vy. Jag kunde inte fastställa kostnaden, återanvändningen eller om man kan gå runt kvarteret.</p>
+<p class="small"><a href="https://x.com/xikhar/status/2131710174582960467">Original på X</a> <a href="https://x.com/xikhar/status/2131841058850128034">Fler bilder</a> <a href="https://wccftech.com/openais-gpt-6-3-astra-helps-build-stunning-cyberpunk-2077-like-game-demo-in-just-12-hours-using-unreal-engine-5/">Uppgifter om modellerna</a></p></div>
+</article>
+<article class="story">
+<div><h3><a href="https://x.com/sino1782013/status/2117942027056975904">Skogen som växte</a></h3><div class="small">Samma utvecklare i två motorer</div></div>
+<div><p>@sino1782013 började i Three.js och WebGPU med cirka elva meter skog. Där prövades ormbunkar, löv, fukt, ljus och skuggor. En större version på en kvadratkilometer delades i 50-metersrutor. Utvecklaren redovisar 16,5 bilder/s på en plats i skogen och att en presentationsfilm togs bild för bild. Det öppna kodexemplet saknar bland annat originalets licensierade vegetation.</p><p>I ett separat Unreal 5-projekt lät samma person Astra börja på 100 × 100 meter och utökade därefter till 5 × 5 km. Utvecklaren beskriver den inbyggda ljussättningen som en förenkling. Inget likvärdigt prestandaprov mellan motorerna redovisas.</p>
+<p class="small"><a href="https://x.com/sino1782013/status/2117942027056975904">Utvecklingsberättelse på X</a> <a href="https://github.com/clovermotegames-dev/threejs-forest-park-devlog">Teknisk logg</a> <a href="https://x.com/sino1782013/status/2116410148323541143">Unreal på X</a> <a href="https://www.reddit.com/r/TopologyAI/comments/1xkv5tm/gpt6_astra_c_unreal_engine_5_a_walkable_5_km/">Reddit</a></p></div>
+</article>
+<article class="story">
+<div><h3><a href="https://www.reddit.com/r/ClaudeAI/comments/1xeccp0/windswept_island_20_days_into_a_north_atlantic/">Windswept Island</a></h3><div class="small">Claude Code och Unity</div></div>
+<div><p>Skaparen använde omformade höjddata från Lofoten. Regler för höjd och vatten styr växtligheten. Flera pass gick till rotfästen, bark, mossa, ljung och hur mark och träd mörknar tillsammans. Utvecklaren valde referenser och granskade resultaten. Claude skrev bland annat verktyg och kod för ljus och material.</p><p>I uppföljningen valde utvecklaren 36 av 71 kameravyer till filmen. Urvalet hjälper till att förklara hur en presentation kan se jämnare ut än en egen promenad genom samma värld.</p>
+<p class="small"><a href="https://www.reddit.com/r/ClaudeAI/comments/1xeccp0/windswept_island_20_days_into_a_north_atlantic/">Reddit om Lofoten</a> <a href="https://www.reddit.com/r/claude/comments/1xnx9e5/newfound_isle_a_month_into_building_north/">Uppföljning</a></p></div>
+</article>
+<article class="story">
+<div><h3><a href="https://www.reddit.com/r/ClaudeAI/comments/1xsmv2d/ive_created_rampart_from_heroes_of_might_and/">Rampart</a></h3><div class="small">Claude Code, Blender och Unreal 5</div></div>
+<div><p>Utvecklaren prövade tre sätt att bygga en stuga och valde ett byggsystem med balkar, plankor och andra delar. Berg kom från skannade klippor. Växter, himmel och texturer kom till stor del från färdiga paket. Tripo användes främst för grova former. Efter två tidigare försök uppges cirka 300 meddelanden, 100 timmars agentarbete och runt 500 dollar för tillgångar och tjänster.</p><p>Det mest användbara är ordningen. Kameror och proportioner provades på enkla volymer. En tidig promenad avslöjade skalfel. Före- och efterbilder bedömdes sedan i omkastad ordning. Vatten skulle landa i vatten och gångar leda till dörrar.</p>
+<p class="small"><a href="https://www.reddit.com/r/ClaudeAI/comments/1xsmv2d/ive_created_rampart_from_heroes_of_might_and/">Utvecklarens beskrivning på Reddit</a></p></div>
+</article>
+<article class="story">
+<div><h3><a href="https://github.com/Braffolk/fable5-world-demo">LAAS</a></h3><div class="small">Claude Fable 5, Three.js och WebGPU</div></div>
+<div><p>Det finns också en väg där vegetationen och materialen skapas helt i kod. LAAS har separata system för bland annat erosion, vatten, undervegetation och ljus. Den offentliga arbetsbeskrivningen kräver att en jämförbar kamerabild ställs bredvid en målbild. De tio största avvikelserna rangordnas och de tre viktigaste bearbetas först.</p><p>Det är en ovanligt tydlig instruktion till en agent. För Kvarnbyn bör den användas med både ett platsfoto och en spelbild som visar önskad detaljnivå. Projektets egen ambitionsnivå är inget oberoende kvalitetsbetyg.</p>
+<p class="small"><a href="https://github.com/Braffolk/fable5-world-demo">Projekt</a> <a href="https://github.com/Braffolk/fable5-world-demo/blob/main/PROJECT_LAAS_v2.md">Läs uppdraget</a> <a href="https://github.com/Braffolk/fable5-world-demo/blob/main/STATUS.md">Arbetslogg</a></p></div>
+</article>
+<article class="story">
+<div><h3><a href="https://x.com/felixrieseberg/status/2119925633564463609">Vad betyder ”en prompt”?</a></h3><div class="small">Saltline, Sunwind och Rural Village</div></div>
+<div><p>Felix Rieseberg uppger att den första Saltline-versionen tog åtta timmar utan mänsklig återkoppling, till ett uppskattat API-pris på 550 dollar. En delad kopia innehåller Three.js. Token Gremlin uppger i sin tur att Sunwind med Astra 6.3 tog 71 minuter i en enda HTML-fil utan externa tillgångar. Jag har inte verifierat körningarnas tidsåtgång.</p><p>För Rural Village klargör både Reddit-svaret och projektets egen dokumentation vad man får. Det är en Rust- och wgpu-scen med kamerastyrning och filmsekvenser. Stigarna saknar spelarkollision. Det går alltså att ha en äkta 3D-värld och ändå sakna en gångbar bana.</p>
+<p class="small"><a href="https://x.com/felixrieseberg/status/2119925633564463609">Saltline på X</a> <a href="https://github.com/realcodebear/saltline-fable-5.2">Delad kopia</a> <a href="https://x.com/TokenGremlin/status/2131553197080576035">Sunwind på X</a> <a href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/">Prova Sunwind</a> <a href="https://www.reddit.com/r/codex/comments/1yiouby/astra_63_max_rural_village/">Byn på Reddit</a> <a href="https://github.com/octopus7/AstraEffort/tree/main/Astra63/rustgame">Byns kod</a></p></div>
+</article>
+</section>
+<section id="motor">
+<h2>Vad skulle en annan motor ändra?</h2>
+<p class="source">Min bedömning är att vi har två skilda problem. Även en helt påhittad svensk gata skulle se tunn ut med dagens material och tomter. En vackert byggd gata kan samtidigt vara fel gata för den som känner Kvarnbyn.</p>
+<article class="story">
+<div><h3>Det som redan finns</h3></div>
+<div>
+<p><a href="../BRIEF.md">Fas A</a> hade ett rimligt första mål. Alla hus skulle få fönster, hela området skulle vara gångbart och appen skulle flyta. Det målet gick att nå med en återkommande husmodell och en gräsyta. Senare omgångar har förfinat enskilda platser.</p>
+<p>I normalläge använder Godot redan indirekt ljus i realtid, lokal skuggning (SSAO), indirekt ljus i skärmrummet (SSIL) och volymdimma. I det lättare läget stängs flera av dem av. I november begränsades dessutom 3D-bilden i helskärm till ungefär två miljoner bildpunkter. Det kan påverka skärpan. Varken upplösning eller ljus tillför de saknade delarna av gatan.</p>
+<p class="small"><a href="../godot/scripts/lighting.gd">Ljuskod</a><a href="../godot/scripts/world.gd">Kvalitetslägen</a><a href="../RESULTAT-FLYT.md">Tidigare mätning</a></p>
+</div></article>
+<article class="story"><div><h3>Det som följer med vid en flytt</h3></div>
+<div>
+<p><strong>Husen.</strong> I standardmodellen ligger en mörk glasyta 4,5 cm framför en obruten vägg. Ett annat ljus kan ge andra reflexer. En fönstersmyg och ett enkelt lager med gardin eller antydan till rum bakom glaset skulle ge djup även när man går förbi.</p>
+<p><strong>Marken.</strong> Den granskade grusremsan skapas som ett 65 cm brett band före klippning mot andra ytor. Materialet heter <code>Gravel_path</code> men använder asfalt som bas. Även lekplatssand bygger på asfalt och planteringsjord på gräs. Flera ytor behöver egna material, skiftande bredd och lokala övergångar.</p>
+<p><strong>Växter och berg.</strong> Tre lövträdsmodeller används också i hoptryckt form som buskar. Bergsmaterialet projiceras från tre håll och blandas med gräs. Det tidigare bergpasset ändrade inte formen på berget. En avsats som ska bryta siluetten behöver geometri. Mossa och småväxter kan följa den.</p>
+<p class="small"><a href="../blender/houses.py">Fönster</a><a href="../pipeline/site.py">Vägbredd</a><a href="../blender/build_world.py">Material och träd</a><a href="../blender/terrain_details.py">Tomter</a><a href="../godot/shaders/terrain_cover.gdshader">Berg</a><a href="../reference/glasberget/README.md">Platsunderlag</a></p>
+</div></article>
+<article class="story"><div><h3>Vad jag skulle låna</h3></div>
+<div>
+<p>Utvecklarna av svenska <a href="https://80.lv/articles/generation-zero-behind-the-scenes">Generation Zero</a> beskriver hur de i spelmotorn Apex först formar terrängen och fördelar material och växter efter bland annat höjd och lutning. Sedan placerar de byggnader och lokala föremål och justerar mark och vegetation en gång till. Just det sista steget knyter ihop huset med platsen.</p>
+<p>Epic visar i <a href="https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-in-electric-dreams">Electric Dreams</a> hur Unreal kan placera komponerade grupper av modeller med regler. I Godot visar <a href="https://www.reddit.com/r/godot/comments/1vqwemh/this_whole_world_is_procedurally_generated/">PCG Forge</a> en variant med Terrain3D. <a href="https://github.com/caphindsight/Foliage3D">Foliage3D</a> väljer vegetation efter bland annat lutning och marktäckning och förenklar den på håll. De exemplen använder ett annat terrängsystem än vårt importerade nät. Jag har inte testat tilläggen här.</p>
+<p>Vi kan använda samma princip med befintliga vägkanter och huskonturer i Blender. Färdiga grupper av gräs, grus och sten kan följa kanten och lämna infarter fria. Godots <a href="https://docs.godotengine.org/en/stable/tutorials/3d/using_decals.html">dekaler</a> kan bryta upp upprepningar med slitage och smuts. Hårdgjorda ytor ska fortfarande kunna vara välskötta.</p>
+</div></article>
+<article class="story"><div><h3>Unreal på den här Macen</h3></div>
+<div><p>Unreal är intressant om färdiga miljöpaket, ljusverktyg och placering i editorn sparar arbete. På din Apple M5 är det relevant att <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine">Epic i sin tabell för macOS</a> anger stöd för mjukvarubaserad Lumen, betastöd för Nanite och Virtual Shadow Maps och experimentellt stöd för hårdvarubaserad Lumen på M2 och senare. Jag har inte jämfört renderarna på din dator. Därför skulle jag vänta med en flytt.</p></div></article>
+<div class="method">
+<h2>Provet som skulle ändra mitt råd</h2>
+<p>Jag skulle använda en enda promenad från startkorsningen förbi det gula huset, fram till vägkanten och tillbaka mot berget. En vändning och en sidoblick räknas lika mycket som den bästa vyn. Sträckan ger oss både granskade hus och vanliga grannhus.</p>
+<h3>Skilj innehåll från motor</h3>
+<p>Behåll samma speldata och spara dagens promenad som jämförelse. Låt agenten sätta ihop en komplett tomt från färdiga delar. Använd ett platsfoto för husets faktiska utseende och en vald spelbild för hur mycket form och variation som behövs på nära håll. Lägg tid på entré, fönsterdjup, sockel, infart, vägren och låga växter samtidigt. Markera vilka detaljer som är uppskattade och vilka som går att belägga.</p>
+<p>Bedöm resultatet i Godot först. Om samma tomt fortfarande ser platt ut trots rätt former, testa den även i Unreal. Lås modeller, texturunderlag, kamerahöjd, synfält, väder och intern upplösning. Kontrollera materialimport och jämför ljuset i samma riktning. Mät bildtider under gång på M5. Att lägga till ett nytt huspaket bara i Unreal skulle göra det svårt att veta vad som hjälpte.</p>
+<h3>Bedöm det agenten hittills har missat</h3>
+<p>Kan man följa vägen från infarten till entrén med blicken? Syns det var gruset tar slut och gräset tar över när man går tvärs över kanten? Skymmer buskar och staket rätt delar av huset? Bryter klippans avsatser himmelslinjen från två håll? Prioritera de tre största synliga avvikelserna och granska bilderna igen utan att avslöja vilken version som är ny. Behåll gångproven som en separat teknisk kontroll.</p>
+<h3>Avgör med en andra tomt</h3>
+<p>Om en tomt blir bra, be agenten använda samma delar på ett annat hus utan att kopiera tomtens utseende. Om bildkvaliteten håller och arbetstiden sjunker har vi en metod att bygga vidare på. Om Unreal ger en tydlig fördel med samma innehåll, eller gör andra tomten väsentligt snabbare att få klar med rimligt flyt, finns ett skäl att ompröva motorvalet.</p>
+<p class="small">Detta är ett förslag. Inga nya miljöer har byggts. Undersökningen omfattar ett riktat urval offentliga inlägg, fyra korta prov i webbläsaren och lokala kod- och bildkontroller. Tider, kostnader och modellnamn kommer från respektive skapare. Ett kort prov säger inget säkert om en hel värld eller dess prestanda.</p>
+</div>
+</section>
+</main>
+<footer><span>Försvara Kvarnbyn · Mölndal</span><a href="#start">Till gatubilderna</a></footer>
+<script>
+const bar = document.querySelector('.switch')
+const views = [...document.querySelectorAll('.view')]
+const buttons = views.map((view,i)=>{
+  const button = document.createElement('button')
+  button.textContent = view.dataset.place
+  button.setAttribute('aria-controls',view.id)
+  button.addEventListener('click',()=>selectView(i))
+  bar.append(button)
+  return button
+})
+function selectView(i){
+  views.forEach((v,j)=>{
+    v.hidden = i!==j
+    buttons[j].setAttribute('aria-pressed',String(i===j))
+  })
+}
+selectView(0)
+bar.hidden=false
+</script>
+</body></html>

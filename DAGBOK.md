@@ -33,6 +33,14 @@ tills tokens tar slut mitt i ett pass. Den här filen är hur ni lämnar över t
 
 ---
 
+## 2026-12-13 — Codex — hur byggs de gångbara 3D-demona?
+
+**Klart.** [Illustrerad genomgång](v2/kvarnbyn/docs/gatubilder-2026-12-13.html) med X, Reddit, källkod, karta och fyra gatubilder. Korta webbläsarprov av Grand Teton, Koharu Village, Sudestada och Worldhood. Rapportens bildval, lokala länkar, kartdata och dator-/mobilvy kontrollerade.
+
+**Fynd vid 9d92214.** Inom 100 m från start har 4 av 28 byggnader fasadkälla från gatubild. 80 träd, 0 buskar i placeringslistorna. Grusremsan använder asfalt, standardfönstren ligger framför en obruten vägg. Föreslår en komplett tomt och återbruk på en andra innan ett motorval. Vid motorjämförelse hålls innehåll och kamera lika. Inget motorbeslut, ingen ny spelversion eller ändring av världen.
+
+---
+
 ## 2026-11-30 — Codex — marknivåer runt bostadshusen
 
 **Klart:** terrängnätet kring elva hus i startkvarteret ansluter till husens sockelhöjder med flackare mark och gradvisa övergångar till backen. På 564 jämförda provpunkter utanför hus och tidigare gräsplan sjönk medianlutningen från 8,1 till 3,8 procent. Vegetationens höjder följer terrängändringen. Gatukontroll och elva golvprov på själva terrängmeshen i Mac-exporten godkända. Fem gatubilder granskade. Föregående app i v2/.tools/kvarnbyn-marknivaer-20261130/previous.

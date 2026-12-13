@@ -42,6 +42,8 @@ uppgiftsloggar enligt `ARBETSFLÖDEN.md`. Integratören uppdaterar denna gemensa
 4. **Flyt:** helskärmens pixelbudget rättad (kort prov31→72bilder/s), men tidiga bildstopp på0,5–2,7s återstår. Prova riktig mus/gång, andra gaturum och pipelineräknare. `v2/kvarnbyn/RESULTAT-FLYT.md`. Konkreta gång-/AI-fel, bland annat Stallelidens mitt, efter platsarbetet eller om Joels spelprov visar blockerande fel.
 5. Fortsatt stämning: varma fönster, forsdis och ljudlandskap; tysta agentprov.
 
+- [ ] **Förslag efter demoundersökningen 2026-12-13.** Jämför en hel tomt från vägren till entré med ett platsfoto och en spelreferens, även i rörelse. Kontrollera återbruk på ett andra hus. Jämför motorer med samma innehåll om frågan kvarstår. [Bakgrund och provförslag](v2/kvarnbyn/docs/gatubilder-2026-12-13.html#motor).
+
 - [ ] **G18:s skuggläsbarhet:** huset står mörkt i den trånga gatans nativebilder. Prova miljöljus/indirekt ljus separat utan att ändra kvällslägets stämning eller ge falskt ljusa granskningsbilder.
 
 ## Omstart 2026-10-22 (läs `OMSTART.md` först)
@@ -144,6 +146,8 @@ Prioriteringsförslag efter Joels fråga om återstående plan. Fas A/B och kvä
 - [ ] Motorbyte UE5 + Cesium om projektet växer (datapipelinen återanvänds)
 
 ## Klart
+
+- [x] 2026-12-13 — [Hur gångbara AI-demovärldar byggs](v2/kvarnbyn/docs/gatubilder-2026-12-13.html). Originalinlägg, fyra korta spelprov och jämförelse med Kvarnbyns bilder och byggkod.
 
 - [x] 2026-11-30 — Själva marken flackare i nivåer kring elva hus vid Görjelycksgatan/Åldermansgatan.
 
